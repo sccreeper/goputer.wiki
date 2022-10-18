@@ -1,0 +1,230 @@
+# Instructions <!-- omit in toc -->
+
+This file contains documentation for all the instructions that are handled by goputer.
+
+For compile time specific statements like `sub` and `def` refer to **TODO**
+
+---
+
+**Contents**
+- [Basic instructions](#basic-instructions)
+  - [mov](#mov)
+  - [lda & sta](#lda--sta)
+  - [push & pop](#push--pop)
+  - [jmp](#jmp)
+- [Arithmetic instructions](#arithmetic-instructions)
+  - [add, mul, div & sub](#add-mul-div--sub)
+  - [incr & decr](#incr--decr)
+  - [sqrt](#sqrt)
+- [Logical instructions](#logical-instructions)
+  - [cndjmp](#cndjmp)
+  - [or, xor & and](#or-xor--and)
+  - [inv](#inv)
+  - [sl & sr](#sl--sr)
+- [Miscellaneous instructions](#miscellaneous-instructions)
+  - [hlt](#hlt)
+  - [int](#int)
+
+---
+
+### Basic instructions
+
+
+#### mov
+
+Copies the value of one register to another:
+
+```
+mov r00 r1
+```
+
+#### lda & sta
+
+- `lda` - loads a value of a memory address into `d0`.
+- `sta` - copies the value of `d0` into the specified memory address.
+
+**Usage:**
+
+```
+lda <mem_address or definition>
+sta <mem_address or definition>
+```
+
+#### push & pop
+
+Push and pop values from the stack.
+
+```
+//Push r00 to the stack
+push r00
+//Pop from the stack to r00
+pop r00
+```
+
+#### jmp
+
+Jumps to specified jump block
+
+```
+:test
+//Do something
+end
+
+jmp test
+```
+
+---
+
+### Arithmetic instructions
+
+Any results from arithmetic operations are sent to the accumalator `a0`
+
+#### add, mul, div & sub
+
+Perform their respective operation on two registers.
+
+```as
+//Add r00 and r1
+add r00 r1
+
+//Multiply r00 and r1
+mul r00 r1
+
+//Divide r00 by r1
+div r00 r1
+
+//Subtract r1 from r00
+sub r00 r1
+```
+
+#### incr & decr
+
+- Increment or decrement value in register by 1.
+- The result from this won't be passed to the accumlator, instead being applied directly to register.
+
+```
+def x 100
+
+lda @x
+mov d0 r00
+
+//Increments or decrements the value in r00 by 1.
+
+//r00 is now equal to 101
+incr r00
+
+//r00 is now equal to 100
+decr r00
+
+```
+
+#### sqrt
+
+Square roots the value in a register.
+
+```
+def x 64
+
+lda @x
+mov d0 r00
+
+sqrt r00
+
+//Value of a0 is now 8
+```
+
+---
+
+### Logical instructions
+
+All logical instructions, outputs go to `a0`
+
+#### cndjmp
+
+Conditional jump
+
+Jumps if the value in the register is the maximum value for `uint32` (`11111111 11111111 11111111 11111111`)
+
+```
+cndjmp r00 test
+```
+
+#### or, xor & and
+
+Bitwise logic operators
+
+```
+//Perform a non-exclusive or on r00 and r1
+or r00 r1
+
+//Perform an exclusive or on r00 and r1
+xor r00 r1
+
+//Perform a bitwise and on r00 and r1
+and r00 r1
+```
+
+#### inv
+
+Equivalent to a bitwise NOT operation
+
+```
+//r00 = 0xFF FF FF FF
+inv r00
+//r00 = 0x00 00 00 00 
+```ALU
+```
+
+#### sl & sr
+
+Shift register x bits left or right, leave result in accumlator.
+
+```
+def x 4
+def y 8
+def z 16
+
+lda @x
+mov d0 r14
+
+lda @y
+mov d0 r15
+
+lda @z
+mov d0 r00
+
+//Shifts the value in r00 left by 4 bits.
+sl r00 r14
+
+
+//Shifts the value in r00 right by 8 bits.
+sr r00 r15
+
+```
+
+---
+
+### Miscellaneous instructions
+
+Miscellaneous CPU specific instructions
+
+#### hlt
+
+Halt the CPU for a specified number of miliseconds.
+
+```
+def second 1000
+
+lda @second
+
+hlt d0
+```
+
+#### int
+
+Call an interrupt from the list of supported interrupts (**TODO**)
+
+```
+//Flush the IO registers to the IO
+int iof
+```

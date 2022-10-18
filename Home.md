@@ -10,7 +10,7 @@ The documentation for the design of goputer, and it's assembly language.
 
 - Assembly language docs
    - General syntax
-   - Instructions
+   - [Instructions](https://github.com/sccreeper/goputer/wiki/Instructions)
 
 **Hardware**
 
