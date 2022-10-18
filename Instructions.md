@@ -21,6 +21,8 @@ For compile time specific statements like `sub` and `def` refer to **TODO**
   - [or, xor & and](#or-xor--and)
   - [inv](#inv)
   - [sl & sr](#sl--sr)
+  - [eq & neq](#eq--neq)
+  - [gt & lt](#gt--lt)
 - [Miscellaneous instructions](#miscellaneous-instructions)
   - [hlt](#hlt)
   - [int](#int)
@@ -83,7 +85,7 @@ Any results from arithmetic operations are sent to the accumalator `a0`
 
 Perform their respective operation on two registers.
 
-```as
+```
 //Add r00 and r1
 add r00 r1
 
@@ -172,7 +174,6 @@ Equivalent to a bitwise NOT operation
 //r00 = 0xFF FF FF FF
 inv r00
 //r00 = 0x00 00 00 00 
-```ALU
 ```
 
 #### sl & sr
@@ -202,6 +203,27 @@ sr r00 r15
 
 ```
 
+#### eq & neq
+
+Equals and not equals
+
+```
+//Is r00 equal to r01
+eq r00 r01
+//Is r00 not equal to r01
+neq r00 r01
+```
+
+#### gt & lt
+
+Greater than and less than
+
+```
+//Is r00 greater than r01
+gt r00 r01
+//Is r00 less than r01
+lt r00 r01
+```
 ---
 
 ### Miscellaneous instructions
