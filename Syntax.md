@@ -1,0 +1,114 @@
+# General syntax <!-- omit in toc -->
+
+This page documents the basic syntax for assembly language & statements that are evaluated at compile time.
+
+**Contents**
+
+- [Compile time statements](#compile-time-statements)
+  - [def](#def)
+  - [sub](#sub)
+- [General syntax](#general-syntax)
+  - [Comments](#comments)
+  - [General instruction format](#general-instruction-format)
+  - [Jump blocks](#jump-blocks)
+
+----
+
+### Compile time statements
+
+Compile time statements like `def` and `sub`
+
+#### def
+
+- Define statement, used for defining constants/variables<sup>1</sup> at the beginnnig of the assembly file.
+- These will be loaded into the data block at compile time.
+- Definitions can't share names with:
+  - Registers
+  - Interrupts
+  - Jump blocks
+  - Instructions
+  - Existing definitions
+- Only chars that can be used in names are: a-z, A-Z, 0-9
+- Supported data types are:
+  - Integers (`uint32` or `int32`)
+  - Floats (`float32`)
+  - Strings
+- Definitions can be referenced in instructions with the `@definition_name` syntax.
+
+
+```
+def integer32 -100
+def unsigned_integer_32 100
+def float 0.5
+def string "Hello World"
+```
+
+<sup>1</sup>The memory allocated by the compiler for each instruction is fixed, e.g. you can't move a string with length 8 bytes to a location previously occupied by a uint32, 4 bytes. 
+
+---
+
+#### sub
+
+- Used for subscribing to interrupts.
+- Will be added to the jump table at compile time.
+- Must be after the jump block has been defined.
+
+```
+
+:keyboard_down
+// Handle keyboard down
+end
+
+sub kd keyboard_down
+
+```
+
+---
+
+### General syntax
+
+The general syntax for the assembly language.
+
+#### Comments
+
+Comments can't share a line with an instruction and start with `//`
+
+```
+// This is a comment
+
+mov r00 r01 //This comment will cause an error because it shares a line with an instruction.
+```
+
+#### General instruction format
+
+Instructions will begin with the instruction itself, being followed by 1 or 2 arguments depending on the instruction. 
+
+Most instructions require two arguements.
+
+```
+<instruction> <arg 0> <arg 1>
+```
+or
+```
+<instruction> <arg0>
+```
+
+**Example:**
+
+```
+// Typical two arguement instruction
+mov r00 r01
+// Typical one arguemnt instruction
+lda @definition
+```
+
+#### Jump blocks
+
+Jump blocks are started with the name of the block preceeded by a colon `:` and end with a compile time `end` statement.
+
+```
+:block
+mov r00 vt
+int vt
+end
+```

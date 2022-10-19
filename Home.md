@@ -9,7 +9,7 @@ The documentation for the design of goputer, and it's assembly language.
 **Assembly language**
 
 - Assembly language docs
-   - General syntax
+   - [General syntax](https://github.com/sccreeper/goputer/wiki/Syntax)
    - [Instructions](https://github.com/sccreeper/goputer/wiki/Instructions)
 
 **Hardware**
