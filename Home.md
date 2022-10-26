@@ -4,13 +4,17 @@ The documentation for the design of goputer, and it's assembly language.
 
 ---
 
-### Documentation
+### Documentation contents
 
 **Assembly language**
 
 - Assembly language docs
    - [General syntax](https://github.com/sccreeper/goputer/wiki/Syntax)
    - [Instructions](https://github.com/sccreeper/goputer/wiki/Instructions)
+
+**Using the CLI**
+
+- [goputer CLI](https://github.com/sccreeper/goputer/wiki/CLI)
 
 **Hardware**
 

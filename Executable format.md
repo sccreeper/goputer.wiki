@@ -16,7 +16,7 @@
 - Order of the file header is the same as the data in the table.
 
 | File header with block indexes | | Data block      | | Jump block      | | Interrupt table         | | Instructions    | |
-|--------------------------------|-|-----------------|-|---------------- |-|-------------------------|-|-----------------|-|
+|--------------------------------|-|-----------------|-|-----------------|-|-------------------------|-|-----------------|-|
 | 16 bytes (4 x uint32)          | | Variable length | | Variable Length | | 72 bytes (6 bytes x 12) | | Variable length | |
 
 
