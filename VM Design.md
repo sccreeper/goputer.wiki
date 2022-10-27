@@ -1,0 +1,119 @@
+# goputer Design <!-- omit in toc -->
+
+**Contents:**
+- [Registers](#registers)
+- [Important registers](#important-registers)
+- [I/O](#io)
+- [Video](#video)
+- [Complete register list](#complete-register-list)
+  - [General purpose registers](#general-purpose-registers)
+  - [Video & Sound registers](#video--sound-registers)
+  - [Keyboard & mouse registers](#keyboard--mouse-registers)
+  - [IO registers](#io-registers)
+
+### Registers
+
+- All registers are 32 bits wide, except where specified otherwise.
+- There are 15 general purpose registers, labelled `r00` - `r15`
+- There are 15 [IO registers](#io), labelled `io00` - `io15`
+- There is an accumulator, labelled `a0`
+- `lda` and `sta` instructions store and load into the `d0` register.
+- There are also registers used for input from the keyboard, mouse movement, sound & video. These are documented in the [complete register table](#complete-register-list).
+
+### Important registers
+
+| Register           | Symbol | Description                                                                           |
+| ------------------ | ------ | ------------------------------------------------------------------------------------- |
+| Program counter    | `prc`  | The program counter register. Keeps track of current instruction address.             |
+| Accumulator        | `a0`   | Stores results of all arithmetic operations.                                          |
+| Data               | `d0`   | `lda` and `sta` instructions store and read from here. 256 bits (32 bytes) wide also. |
+| Stack pointer      | `stk`  | Pointer to last item in stack.                                                        |
+| Stack zero pointer | `stn`  | The 'zero' position of the stack.                                                     |
+
+
+### I/O
+IO is only simple on/off. A value >0 would be on, 0 would be off.
+
+IO registers `i00` - `io07` are output only.
+IO registers `i08` - `io15` are input & read only.
+
+The output registers are flushed with the `iof` callable interrupt.
+They can be cleared with the `ioc` interrupt.
+
+The input registers can be subscribed to using:
+```
+sub io08 jmp_here
+```
+
+### Video
+
+The display resolution is 640 x 480 (VGA).
+
+The display uses the [EGA colour palette](https://en.wikipedia.org/wiki/List_of_16-bit_computer_color_palettes).
+
+### Complete register list
+
+**Note:** This table doesn't contain registers already listed in [important registers](#important-registers).
+
+#### General purpose registers
+| Register    | Symbol | Description               |
+| ----------- | ------ | ------------------------- |
+| Register 0  | `r00`  | General purpose register. |
+| Register 1  | `r01`  | General purpose register. |
+| Register 2  | `r02`  | General purpose register. |
+| Register 3  | `r03`  | General purpose register. |
+| Register 4  | `r04`  | General purpose register. |
+| Register 5  | `r05`  | General purpose register. |
+| Register 6  | `r06`  | General purpose register. |
+| Register 7  | `r07`  | General purpose register. |
+| Register 8  | `r08`  | General purpose register. |
+| Register 9  | `r09`  | General purpose register. |
+| Register 10 | `r10`  | General purpose register. |
+| Register 11 | `r11`  | General purpose register. |
+| Register 12 | `r12`  | General purpose register. |
+| Register 13 | `r13`  | General purpose register. |
+| Register 14 | `r14`  | General purpose register. |
+| Register 15 | `r15`  | General purpose register. |
+
+#### Video & Sound registers
+| Register         | Symbol | Description                         |
+| ---------------- | ------ | ----------------------------------- |
+| Video X 0        | `vx0`  | First video X position              |
+| Video Y 0        | `vy0`  | First video Y position              |
+| Video X 1        | `vx1`  | Second video X position             |
+| Video Y 1        | `vy1`  | Second video Y position             |
+| Video colour     | `vc`   | EGA colour palette                  |
+| Video brightness | `vb`   | Video brightness, 0-255             |
+| Video text       | `vt`   | Video text 256 bits (32 bytes wide) |
+| Sound tone       | `st`   | Tone in hertz of the sound          |
+| Sound volume     | `sv`   | 0-255 volume                        |
+
+
+#### Keyboard & mouse registers
+| Register         | Symbol | Description                        |
+| ---------------- | ------ | ---------------------------------- |
+| Keyboard current | `kc`   | Current or last key to be pressed  |
+| Keyboard pressed | `kp`   | Is a key being pressed             |
+| Mouse X          | `mx`   | Mouse X position                   |
+| Mouse Y          | `my`   | Mouse Y position                   |
+| Mouse button     | `mb`   | Current mouse button being pressed |
+
+#### IO registers
+| IO    | Symbol | Description |
+| ----- | ------ | ----------- |
+| IO 0  | `io00` | Output      |
+| IO 1  | `io01` | Output      |
+| IO 2  | `io02` | Output      |
+| IO 3  | `io03` | Output      |
+| IO 4  | `io04` | Output      |
+| IO 5  | `io05` | Output      |
+| IO 6  | `io06` | Output      |
+| IO 7  | `io07` | Output      |
+| IO 8  | `io08` | Input       |
+| IO 9  | `io09` | Input       |
+| IO 10 | `io10` | Input       |
+| IO 11 | `io11` | Input       |
+| IO 12 | `io12` | Input       |
+| IO 13 | `io13` | Input       |
+| IO 14 | `io14` | Input       |
+| IO 15 | `io15` | Input       |

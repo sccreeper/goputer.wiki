@@ -18,10 +18,8 @@ The documentation for the design of goputer, and it's assembly language.
 
 **Hardware**
 
-- VM design
-   - Registers
-   - Special purpose registers
- - [Executable format](https://github.com/sccreeper/goputer/wiki/Executable%20format)
+- [VM design](https://github.com/sccreeper/goputer/wiki/VM%20Design)
+- [Executable format](https://github.com/sccreeper/goputer/wiki/Executable%20format)
 
 ---
 
