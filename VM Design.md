@@ -1,15 +1,37 @@
 # goputer Design <!-- omit in toc -->
 
+The design of some of the hardware and software elements of goputer.
+
 **Contents:**
+- [Hardware & Architecture](#hardware--architecture)
+- [Software design](#software-design)
+- [Memory](#memory)
 - [Registers](#registers)
 - [Important registers](#important-registers)
 - [I/O](#io)
 - [Video](#video)
+- [Interrupts](#interrupts)
 - [Complete register list](#complete-register-list)
   - [General purpose registers](#general-purpose-registers)
   - [Video & Sound registers](#video--sound-registers)
   - [Keyboard & mouse registers](#keyboard--mouse-registers)
   - [IO registers](#io-registers)
+
+### Hardware & Architecture
+
+The architecture of goputer (registers, interrupts etc.) should be unchanged from this documentation.
+
+However the specifications of things like video, sound & memory can be changed to arbitrary values, although it is recommended you stick with values **above** those in the documentation or have it so to running programs everything appears unchanged.
+
+### Software design
+
+Executables are compiled from a custom assembly language and are then executed in the virtual machine.
+
+More information on the executable format and the assembly language can be found [here](https://github.com/sccreeper/goputer/wiki/Syntax) and [here](https://github.com/sccreeper/goputer/wiki/Executable%20format) respectively.
+
+### Memory
+
+By default goputer has  65536 (2<sup>16</sup>, 65.5kb) bytes of memory, with the first 128 bytes reserved. This leaves the program with 65408bytes of addressable memory, starting at address `0x81`. This value can of course be changed by whatever front end you are using with goputer.
 
 ### Registers
 
@@ -47,9 +69,18 @@ sub io08 jmp_here
 
 ### Video
 
-The display resolution is 640 x 480 (VGA).
+The display resolution by default is 640 x 480 (VGA).
 
 The display uses the [EGA colour palette](https://en.wikipedia.org/wiki/List_of_16-bit_computer_color_palettes).
+
+### Interrupts
+
+There are two types of interrupts in goputer.
+
+- Callable interrupts: Used for triggering certain functionality in goputer.
+- Subscribable interrupts: Used for subscribing to certain events.
+
+More information on interrupts can be found [here](https://github.com/sccreeper/goputer/wiki/Interrupts).
 
 ### Complete register list
 
@@ -99,6 +130,10 @@ The display uses the [EGA colour palette](https://en.wikipedia.org/wiki/List_of_
 | Mouse button     | `mb`   | Current mouse button being pressed |
 
 #### IO registers
+
+The output registers are read & write.
+The input registers are read-only.
+
 | IO    | Symbol | Description |
 | ----- | ------ | ----------- |
 | IO 0  | `io00` | Output      |

@@ -16,9 +16,10 @@ The documentation for the design of goputer, and it's assembly language.
 
 - [goputer CLI](https://github.com/sccreeper/goputer/wiki/CLI)
 
-**Hardware**
+**Design**
 
 - [VM design](https://github.com/sccreeper/goputer/wiki/VM%20Design)
+  - [Interrupts](https://github.com/sccreeper/goputer/wiki/Interrupts)
 - [Executable format](https://github.com/sccreeper/goputer/wiki/Executable%20format)
 
 ---
