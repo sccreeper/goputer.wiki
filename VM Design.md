@@ -31,7 +31,10 @@ More information on the executable format and the assembly language can be found
 
 ### Memory
 
-By default goputer has  65536 (2<sup>16</sup>, 65.5kb) bytes of memory, with the first 128 bytes reserved. This leaves the program with 65408bytes of addressable memory, starting at address `0x81`. This value can of course be changed by whatever front end you are using with goputer.
+- By default goputer has  65536 (2<sup>16</sup>, 65.5kb) bytes of memory, with the first 1024 bytes reserved (default stack size). 
+- This leaves the program with 64512bytes of addressable memory, starting at address `0x400`. 
+- The amount of memory can be changed by the frontend.
+- TODO: The program stack size can be specified by the user in the compiler.
 
 ### Registers
 
