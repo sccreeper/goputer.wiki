@@ -12,12 +12,14 @@ For compile time specific statements like `sub` and `def` refer to **TODO**
   - [lda & sta](#lda--sta)
   - [push & pop](#push--pop)
   - [jmp](#jmp)
+  - [call](#call)
 - [Arithmetic instructions](#arithmetic-instructions)
   - [add, mul, div & sub](#add-mul-div--sub)
   - [incr & decr](#incr--decr)
   - [sqrt](#sqrt)
 - [Logical instructions](#logical-instructions)
   - [cndjmp](#cndjmp)
+  - [cndcall](#cndcall)
   - [or, xor & and](#or-xor--and)
   - [inv](#inv)
   - [sl & sr](#sl--sr)
@@ -65,7 +67,9 @@ pop r00
 
 #### jmp
 
-Jumps to specified jump block
+Jumps to specified instruction block **irreversibly**.
+
+Jumps should be used for situations like loops.
 
 ```
 :test
@@ -73,6 +77,21 @@ Jumps to specified jump block
 end
 
 jmp test
+```
+#### call
+
+Calls specified instruction block **reversibly**.
+
+Calls should be used for situations where you are returning from the code executed, **not** for loops.
+
+```
+:test
+//Do something
+end
+
+call test
+
+//Code executed after call has ended.
 ```
 
 ---
@@ -145,10 +164,20 @@ All logical instructions, outputs go to `a0`
 
 Conditional jump
 
-Jumps if the value in the register is the maximum value for `uint32` (`11111111 11111111 11111111 11111111`)
+Jumps if the value in the accumalator (`a0`) is != to 0.
 
 ```
-cndjmp r00 test
+cndjmp test
+```
+
+#### cndcall
+
+Conditional call
+
+Calls if the value in the accumlator (`a0`) is != to 0.
+
+```
+cndcall test
 ```
 
 #### or, xor & and

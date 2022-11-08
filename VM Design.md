@@ -5,7 +5,9 @@ The design of some of the hardware and software elements of goputer.
 **Contents:**
 - [Hardware & Architecture](#hardware--architecture)
 - [Software design](#software-design)
+- [Jumping & Calling](#jumping--calling)
 - [Memory](#memory)
+- [Stack](#stack)
 - [Registers](#registers)
 - [Important registers](#important-registers)
 - [I/O](#io)
@@ -29,12 +31,31 @@ Executables are compiled from a custom assembly language and are then executed i
 
 More information on the executable format and the assembly language can be found [here](https://github.com/sccreeper/goputer/wiki/Syntax) and [here](https://github.com/sccreeper/goputer/wiki/Executable%20format) respectively.
 
+### Jumping & Calling
+
+- In goputer there are two ways of changing the program flow, jump and call.
+- A jump is a **irreversible** change in program flow.
+- A call on the otherhand is a **reversible** change in program flow.
+- I.E. you are expected to return from a call but not from a jump, if a jump ends without going calling or jumping somewhere else, the program and VM will crash.
+
+Both have similar instructions:
+- Normal
+  - `jmp <addr>` & `call <addr>`
+- Conditonal
+  - `cndjmp <addr>` & `cndcall <addr>`
+
 ### Memory
 
-- By default goputer has  65536 (2<sup>16</sup>, 65.5kb) bytes of memory, with the first 1024 bytes reserved (default stack size). 
+- By default goputer has  65536 (2<sup>16</sup>, 65.5kb) bytes of memory, with the first 1280 bytes reserved (default stack size). 
 - This leaves the program with 64512bytes of addressable memory, starting at address `0x400`. 
 - The amount of memory can be changed by the frontend.
 - TODO: The program stack size can be specified by the user in the compiler.
+
+### Stack
+
+By default the stack is 1280 bytes.
+
+This consists of 1024 bytes for the data stack (256 uint32) and 256 bytes for the return address/call stack (64 uint32).
 
 ### Registers
 
@@ -53,7 +74,9 @@ More information on the executable format and the assembly language can be found
 | Accumulator        | `a0`   | Stores results of all arithmetic operations.                                          |
 | Data               | `d0`   | `lda` and `sta` instructions store and read from here. 256 bits (32 bytes) wide also. |
 | Stack pointer      | `stk`  | Pointer to last item in stack.                                                        |
-| Stack zero pointer | `stn`  | The 'zero' position of the stack.                                                     |
+| Stack zero pointer | `stz`  | The 'zero' position of the stack.                                                     |
+| Call stack pointer | `cstk` | Pointer to last item in call stack |
+| Call stack zero pointer | `cstz` | Pointer to the 'zero' position of the call stack in memory. |
 
 
 ### I/O
