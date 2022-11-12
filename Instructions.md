@@ -17,6 +17,7 @@ For compile time specific statements like `sub` and `def` refer to **TODO**
   - [add, mul, div & sub](#add-mul-div--sub)
   - [incr & decr](#incr--decr)
   - [sqrt](#sqrt)
+  - [pow](#pow)
 - [Logical instructions](#logical-instructions)
   - [cndjmp](#cndjmp)
   - [cndcall](#cndcall)
@@ -28,6 +29,7 @@ For compile time specific statements like `sub` and `def` refer to **TODO**
 - [Miscellaneous instructions](#miscellaneous-instructions)
   - [hlt](#hlt)
   - [int](#int)
+  - [clr](#clr)
 
 ---
 
@@ -98,7 +100,7 @@ call test
 
 ### Arithmetic instructions
 
-Any results from arithmetic operations are sent to the accumalator `a0`
+Any results from arithmetic operations are sent to the accumulator `a0`
 
 #### add, mul, div & sub
 
@@ -121,10 +123,10 @@ sub r00 r1
 #### incr & decr
 
 - Increment or decrement value in register by 1.
-- The result from this won't be passed to the accumlator, instead being applied directly to register.
+- The result from this won't be passed to the accumulator, instead being applied directly to register.
 
 ```
-def x 100
+def x 100s
 
 lda @x
 mov d0 r00
@@ -154,6 +156,24 @@ sqrt r00
 //Value of a0 is now 8
 ```
 
+#### pow
+
+Raises a register to the power of another register.
+
+```
+def base 2
+def power 5
+
+lda @base
+mov d0 r00
+lda @power
+mov d0 r01
+
+pow r00 r01
+
+// a0 = 32
+```
+
 ---
 
 ### Logical instructions
@@ -164,7 +184,7 @@ All logical instructions, outputs go to `a0`
 
 Conditional jump
 
-Jumps if the value in the accumalator (`a0`) is != to 0.
+Jumps if the value in the accumulator (`a0`) is != to 0.
 
 ```
 cndjmp test
@@ -174,7 +194,7 @@ cndjmp test
 
 Conditional call
 
-Calls if the value in the accumlator (`a0`) is != to 0.
+Calls if the value in the accumulator (`a0`) is != to 0.
 
 ```
 cndcall test
@@ -207,7 +227,7 @@ inv r00
 
 #### sl & sr
 
-Shift register x bits left or right, leave result in accumlator.
+Shift register x bits left or right, leave result in accumulator.
 
 ```
 def x 4
@@ -261,7 +281,7 @@ Miscellaneous CPU specific instructions
 
 #### hlt
 
-Halt the CPU for a specified number of miliseconds.
+Halt the CPU for a specified number of milliseconds.
 
 ```
 def second 1000
@@ -273,9 +293,24 @@ hlt d0
 
 #### int
 
-Call an interrupt from the list of supported interrupts (**TODO**)
+Call an interrupt from the [supported interrupts](Interrupts).
 
 ```
 //Flush the IO registers to the IO
 int iof
+```
+
+#### clr
+
+Clears a register or buffer to 0.
+
+```
+
+clr vt
+
+// All of vt is now null chars (0)
+
+clr r00
+
+// r00 = 0
 ```

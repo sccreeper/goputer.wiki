@@ -12,6 +12,7 @@ The design of some of the hardware and software elements of goputer.
 - [Important registers](#important-registers)
 - [I/O](#io)
 - [Video](#video)
+- [Sound](#sound)
 - [Interrupts](#interrupts)
 - [Complete register list](#complete-register-list)
   - [General purpose registers](#general-purpose-registers)
@@ -35,7 +36,7 @@ More information on the executable format and the assembly language can be found
 
 - In goputer there are two ways of changing the program flow, jump and call.
 - A jump is a **irreversible** change in program flow.
-- A call on the otherhand is a **reversible** change in program flow.
+- A call however is a **reversible** change in program flow.
 - I.E. you are expected to return from a call but not from a jump, if a jump ends without going calling or jumping somewhere else, the program and VM will crash.
 
 Both have similar instructions:
@@ -68,15 +69,16 @@ This consists of 1024 bytes for the data stack (256 uint32) and 256 bytes for th
 
 ### Important registers
 
-| Register           | Symbol | Description                                                                           |
-| ------------------ | ------ | ------------------------------------------------------------------------------------- |
-| Program counter    | `prc`  | The program counter register. Keeps track of current instruction address.             |
-| Accumulator        | `a0`   | Stores results of all arithmetic operations.                                          |
-| Data               | `d0`   | `lda` and `sta` instructions store and read from here. 256 bits (32 bytes) wide also. |
-| Stack pointer      | `stk`  | Pointer to last item in stack.                                                        |
-| Stack zero pointer | `stz`  | The 'zero' position of the stack.                                                     |
-| Call stack pointer | `cstk` | Pointer to last item in call stack |
-| Call stack zero pointer | `cstz` | Pointer to the 'zero' position of the call stack in memory. |
+| Register                | Symbol | Description                                                                        |
+| ----------------------- | ------ | ---------------------------------------------------------------------------------- |
+| Program counter         | `prc`  | The program counter register. Keeps track of current instruction address.          |
+| Accumulator             | `a0`   | Stores results of all arithmetic operations.                                       |
+| Data                    | `d0`   | `lda` and `sta` instructions store and read from here. 1024 (128 bytes) wide also. |
+| Stack pointer           | `stk`  | Pointer to last item in stack.                                                     |
+| Stack zero pointer      | `stz`  | The 'zero' position of the stack.                                                  |
+| Call stack pointer      | `cstk` | Pointer to last item in call stack.                                                |
+| Call stack zero pointer | `cstz` | Pointer to the 'zero' position of the call stack in memory.                        |
+| Data length             | `dl`   | Size of the data that was last loaded by `lda`.                                    |
 
 
 ### I/O
@@ -97,7 +99,22 @@ sub io08 jmp_here
 
 The display resolution by default is 640 x 480 (VGA).
 
-The display uses the [EGA colour palette](https://en.wikipedia.org/wiki/List_of_16-bit_computer_color_palettes).
+Colours are stored as RGBA uint32.
+
+**e.g.**
+```
+0xRRGGBBAA
+0xFF00FF01
+```
+
+### Sound
+
+The sound can be controlled by two values.
+
+- The sound frequency (`st`, sound tone)
+- And the sound volume (`sv`, sound volume), 0-255
+
+The frequency of the sound is produced as a sine wave at the specified volume.
 
 ### Interrupts
 
@@ -133,17 +150,17 @@ More information on interrupts can be found [here](https://github.com/sccreeper/
 | Register 15 | `r15`  | General purpose register. |
 
 #### Video & Sound registers
-| Register         | Symbol | Description                         |
-| ---------------- | ------ | ----------------------------------- |
-| Video X 0        | `vx0`  | First video X position              |
-| Video Y 0        | `vy0`  | First video Y position              |
-| Video X 1        | `vx1`  | Second video X position             |
-| Video Y 1        | `vy1`  | Second video Y position             |
-| Video colour     | `vc`   | EGA colour palette                  |
-| Video brightness | `vb`   | Video brightness, 0-255             |
-| Video text       | `vt`   | Video text 256 bits (32 bytes wide) |
-| Sound tone       | `st`   | Tone in hertz of the sound          |
-| Sound volume     | `sv`   | 0-255 volume                        |
+| Register         | Symbol | Description                           |
+| ---------------- | ------ | ------------------------------------- |
+| Video X 0        | `vx0`  | First video X position                |
+| Video Y 0        | `vy0`  | First video Y position                |
+| Video X 1        | `vx1`  | Second video X position               |
+| Video Y 1        | `vy1`  | Second video Y position               |
+| Video colour     | `vc`   | EGA colour palette                    |
+| Video brightness | `vb`   | Video brightness, 0-255               |
+| Video text       | `vt`   | Video text 1024 bits (128 bytes wide) |
+| Sound tone       | `st`   | Tone in hertz of the sound            |
+| Sound volume     | `sv`   | 0-255 volume                          |
 
 
 #### Keyboard & mouse registers
