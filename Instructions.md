@@ -49,11 +49,24 @@ mov r00 r1
 - `lda` - loads a value of a memory address into `d0`.
 - `sta` - copies the value of `d0` into the specified memory address.
 
+If a register is passed as a arg, it will use that register value as the number of bytes to read from the memory address, and the value in `dp` as the number of bytes to read from that memory address.
+
 **Usage:**
 
 ```
-lda <mem_address or definition>
-sta <mem_address or definition>
+def byte_length 32
+def addr 4096
+
+//Load the value of byte_length into d0
+lda @byte_length
+mov d0 r00
+
+lda @addr
+mov d0 dp
+
+//Load 4 bytes from address 4096
+lda r00
+
 ```
 
 #### push & pop

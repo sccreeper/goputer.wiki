@@ -69,16 +69,17 @@ This consists of 1024 bytes for the data stack (256 uint32) and 256 bytes for th
 
 ### Important registers
 
-| Register                | Symbol | Description                                                                        |
-| ----------------------- | ------ | ---------------------------------------------------------------------------------- |
-| Program counter         | `prc`  | The program counter register. Keeps track of current instruction address.          |
-| Accumulator             | `a0`   | Stores results of all arithmetic operations.                                       |
-| Data                    | `d0`   | `lda` and `sta` instructions store and read from here. 1024 (128 bytes) wide also. |
-| Stack pointer           | `stk`  | Pointer to last item in stack.                                                     |
-| Stack zero pointer      | `stz`  | The 'zero' position of the stack.                                                  |
-| Call stack pointer      | `cstk` | Pointer to last item in call stack.                                                |
-| Call stack zero pointer | `cstz` | Pointer to the 'zero' position of the call stack in memory.                        |
-| Data length             | `dl`   | Size of the data that was last loaded by `lda`.                                    |
+| Register                | Symbol | Description                                                                                                       |
+| ----------------------- | ------ | ----------------------------------------------------------------------------------------------------------------- |
+| Program counter         | `prc`  | The program counter register. Keeps track of current instruction address.                                         |
+| Accumulator             | `a0`   | Stores results of all arithmetic operations.                                                                      |
+| Data                    | `d0`   | `lda` and `sta` instructions store and read from here. 1024 (128 bytes) wide also.                                |
+| Stack pointer           | `stk`  | Pointer to last item in stack.                                                                                    |
+| Stack zero pointer      | `stz`  | The 'zero' position of the stack.                                                                                 |
+| Call stack pointer      | `cstk` | Pointer to last item in call stack.                                                                               |
+| Call stack zero pointer | `cstz` | Pointer to the 'zero' position of the call stack in memory.                                                       |
+| Data length             | `dl`   | Size of the data that was last loaded by `lda`.                                                                   |
+| Data pointer            | `dp`   | The the address of the last item loaded by lda or sta, or can be used by lda and sta to load x bytes from memory. |
 
 
 ### I/O
