@@ -21,6 +21,7 @@ Compile time statements like `def` and `sub`
 #### def
 
 - Define statement, used for defining constants/variables<sup>1</sup> at the beginnnig of the assembly file.
+- It can also be used for embedding binary files.
 - These will be loaded into the data block at compile time.
 - Definitions can't share names with:
   - Registers
@@ -33,6 +34,7 @@ Compile time statements like `def` and `sub`
   - Integers (`uint32` or `int32`)
   - Floats (`float32`)
   - Strings
+  - Bytes (it is recommended you use this for [defining colours](VM%20Design#Video)).
 - Definitions can be referenced in instructions with the `@definition_name` syntax.
 
 
@@ -41,6 +43,9 @@ def integer32 -100
 def unsigned_integer_32 100
 def float 0.5
 def string "Hello World"
+def byte 0xFF
+def bytes 0xFF00FFAA
+def file @file_path_relative_to_source
 ```
 
 <sup>1</sup>The memory allocated by the compiler for each instruction is fixed, e.g. you can't move a string with length 8 bytes to a location previously occupied by a uint32, 4 bytes. 

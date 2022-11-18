@@ -6,6 +6,7 @@
 - [Jump block format](#jump-block-format)
 - [Interrupt table format](#interrupt-table-format)
 - [Instruction format](#instruction-format)
+- [Standalone executables](#standalone-executables)
 
 ### Overall executable format
 
@@ -51,3 +52,9 @@
 | Opcode   | Data `uint32` or 2 `uint16`, instruction dependent |
 |----------|----------------------------------------------------|
 | 1st byte | Last 4 bytes                                       |
+
+### Standalone executables
+
+Standlone executables combine a frontend plugin (.so/.dll), the compiled program binary and the [standalone runtime](https://github.com/sccreeper/goputer/blob/b83546b98559b194a9876a32c1384bff53accdce/cmd/goputer/standalone/standalone.go) into one program.
+
+zlib compression is used on the plugin file and the program binary to try and minimise the size of the executable.
