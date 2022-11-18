@@ -110,12 +110,13 @@ Colours are stored as RGBA uint32.
 
 ### Sound
 
-The sound can be controlled by two values.
+The sound can be controlled by three values.
 
 - The sound frequency (`st`, sound tone)
-- And the sound volume (`sv`, sound volume), 0-255
+- The sound volume (`sv`, sound volume), 0-255
+- Sound wave type (`sw`, 0 square wave, 1 sine wave)
 
-The frequency of the sound is produced as a sine wave at the specified volume.
+The frequency of the sound is produced as a sine/square wave at the specified volume.
 
 ### Interrupts
 
@@ -162,6 +163,7 @@ More information on interrupts can be found [here](https://github.com/sccreeper/
 | Video text       | `vt`   | Video text 1024 bits (128 bytes wide) |
 | Sound tone       | `st`   | Tone in hertz of the sound            |
 | Sound volume     | `sv`   | 0-255 volume                          |
+| Sound wave       | `sw`   | `0` Square wave `1` Sine wave         |
 
 
 #### Keyboard & mouse registers
