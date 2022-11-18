@@ -3,11 +3,11 @@
 **Contents:**
 - [Assembling code](#assembling-code)
   - [Switches](#switches)
-  - [Example](#example)
+  - [Examples](#examples)
 - [Disassembling code](#disassembling-code)
 - [Running programs](#running-programs)
   - [Switches](#switches-1)
-  - [Example](#example-1)
+  - [Example](#example)
 
 ### Assembling code
 
@@ -15,16 +15,32 @@ Assembling code can be done by running `goputer build <asm file>`
 
 #### Switches
 
-| Switch | Required | Usage | Explanation |
-|--------|----------|-------|-------------|
-| o | ❌ | -o \<exec name\> | Output path of the binary, by default the same name as the file being compiled. |
-#### Example
+| Switch | Required | Usage                | Explanation                                                                     |
+| ------ | -------- | -------------------- | ------------------------------------------------------------------------------- |
+| o      | ❌        | -o \<exec name\>     | Output path of the binary, by default the same name as the file being compiled. |
+| s      | ❌        | -s                   | Toggle for compiling a standalone executable, used in conjuction with `-f`      |
+| f      | ❌        | -f \<frontend name\> | Frontend to use with standalone, used in conjuction with `-s`                   |
+
+#### Examples
+
+**Normal usage**
 
 Running
 ```
 goputer build -o testbin test.gpasm
 ```
-would result in a binary called `testbin` in the same directory you ran the command in.
+would result in a binary called `testbin` in the current working directory.
+
+**Standalone usage**
+For an explanation of standalone executables see [here](Executable%20format#Standalone%20executables)
+
+Running 
+
+```
+goputer build b -s -f gp32 test.gpasm
+```
+
+would result in standalone executable in the current directory.
 
 ### Disassembling code
 
