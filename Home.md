@@ -8,6 +8,7 @@ The documentation for the design of goputer, and it's assembly language.
 
 **Getting started**
 
+- [Getting started](Getting%20started)
 - [goputer CLI](https://github.com/sccreeper/goputer/wiki/CLI)
 - [Examples](https://github.com/sccreeper/goputer/tree/main/examples)
 
