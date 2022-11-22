@@ -32,8 +32,8 @@ sub mm mouse_move
 | Video text    | `vt`        | ❌            | Makes changes to the text register take effect.                       |
 | Video clear   | `vc`        | ❌            | Clears the video with the colour in the video colour (`vc`) register. |
 | Video line    | `vl`        | ❌            | Draw a line from `vx0,vy0` ➡️ `vx1,vy1`                                |
-| IO Flush      | `vf`        | ❌            | Flush the IO registers to the IO.                                     |
-| IO clear      | `vc`        | ❌            | Sets all the IO to off (`0x00`), no calls to `vf` required.           |
+| IO Flush      | `iof`       | ❌            | Flush the IO registers to the IO.                                     |
+| IO clear      | `ioc`       | ❌            | Sets all the IO to off (`0x00`), no calls to `vf` required.           |
 | Mouse move    | `mm`        | ✔️            | Fires whenever the mouse is moved on the screen                       |
 | Mouse down    | `md`        | ✔️            | Fires whenever a mouse button is pressed down.                        |
 | Mouse up      | `mu`        | ✔️            | Fires whenever a mouse button is pressed down.                        |
