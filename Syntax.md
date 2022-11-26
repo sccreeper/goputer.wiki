@@ -8,8 +8,6 @@ This page documents the basic syntax for assembly language & statements that are
   - [def](#def)
   - [sub](#sub)
   - [import](#import)
-    - [colours.gpasm](#coloursgpasm)
-    - [main.gpasm](#maingpasm)
 - [General syntax](#general-syntax)
   - [Comments](#comments)
   - [General instruction format](#general-instruction-format)
@@ -80,12 +78,12 @@ sub kd keyboard_down
 
 **Example:**
 
-##### colours.gpasm
+##### colours.gpasm <!-- omit in toc -->
 ```
 def white 0xFFFFFFFF
 def black 0x00000000
 ```
-##### main.gpasm
+##### main.gpasm <!-- omit in toc -->
 
 ```
 import "colours.gpasm"
