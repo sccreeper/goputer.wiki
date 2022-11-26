@@ -7,10 +7,13 @@ This page documents the basic syntax for assembly language & statements that are
 - [Compile time statements](#compile-time-statements)
   - [def](#def)
   - [sub](#sub)
+  - [import](#import)
+    - [colours.gpasm](#coloursgpasm)
+    - [main.gpasm](#maingpasm)
 - [General syntax](#general-syntax)
   - [Comments](#comments)
   - [General instruction format](#general-instruction-format)
-  - [Jump blocks](#jump-blocks)
+  - [Instruction blocks](#instruction-blocks)
 
 ----
 
@@ -68,6 +71,31 @@ sub kd keyboard_down
 
 ```
 
+#### import
+
+- Used for importing symbols from other files.
+- It can't be used to import:
+  - Interrupt subscriptions
+  - Instructions that aren't in instruction blocks.
+
+**Example:**
+
+##### colours.gpasm
+```
+def white 0xFFFFFFFF
+def black 0x00000000
+```
+##### main.gpasm
+
+```
+import "colours.gpasm"
+
+lda @white
+mov d0 vc
+
+int vc
+```
+
 ---
 
 ### General syntax
@@ -107,9 +135,11 @@ mov r00 r01
 lda @definition
 ```
 
-#### Jump blocks
+#### Instruction blocks
 
-Jump blocks are started with the name of the block preceeded by a colon `:` and end with a compile time `end` statement.
+Instruction blocks are started with the name of the block preceeded by a colon `:` and end with a compile time `end` statement.
+
+They are used with jump and call instructions.
 
 ```
 :block
