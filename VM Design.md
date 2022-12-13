@@ -3,9 +3,9 @@
 The design of some of the hardware and software elements of goputer.
 
 **Contents:**
-- [Hardware & Architecture](#hardware--architecture)
+- [Hardware \& Architecture](#hardware--architecture)
 - [Software design](#software-design)
-- [Jumping & Calling](#jumping--calling)
+- [Jumping \& Calling](#jumping--calling)
 - [Memory](#memory)
 - [Stack](#stack)
 - [Registers](#registers)
@@ -16,8 +16,8 @@ The design of some of the hardware and software elements of goputer.
 - [Interrupts](#interrupts)
 - [Complete register list](#complete-register-list)
   - [General purpose registers](#general-purpose-registers)
-  - [Video & Sound registers](#video--sound-registers)
-  - [Keyboard & mouse registers](#keyboard--mouse-registers)
+  - [Video \& Sound registers](#video--sound-registers)
+  - [Keyboard \& mouse registers](#keyboard--mouse-registers)
   - [IO registers](#io-registers)
 
 ### Hardware & Architecture
@@ -169,8 +169,8 @@ More information on interrupts can be found [here](https://github.com/sccreeper/
 #### Keyboard & mouse registers
 | Register         | Symbol | Description                        |
 | ---------------- | ------ | ---------------------------------- |
-| Keyboard current | `kc`   | Current or last key to be pressed  |
-| Keyboard pressed | `kp`   | Is a key being pressed             |
+| Keyboard current | `kc`   | Last key down                      |
+| Keyboard pressed | `kp`   | Last key up                        |
 | Mouse X          | `mx`   | Mouse X position                   |
 | Mouse Y          | `my`   | Mouse Y position                   |
 | Mouse button     | `mb`   | Current mouse button being pressed |
