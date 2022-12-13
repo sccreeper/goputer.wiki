@@ -108,6 +108,8 @@ Colours are stored as RGBA uint32.
 0xFF00FF01
 ```
 
+When you call the `vt` (video text interrupt), the values in `vx0` and `vy0` are used as coordinates for drawing the text.
+
 ### Sound
 
 The sound can be controlled by three values.

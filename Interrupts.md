@@ -23,21 +23,21 @@ sub mm mouse_move
 
 ### List of interrupts
 
-| Name          | Symbol      | Subscribable | Description                                                           |
-| ------------- | ----------- | ------------ | --------------------------------------------------------------------- |
-| Stop sound    | `ss`        | ❌            | Stops any sound                                                       |
-| Sound flush   | `sf`        | ❌            | Makes changes in sound registers take effect                          |
-| Video area    | `va`        | ❌            | Draw a rectangle from `vx0,vy0 ➡️ vx1,vy1`                             |
-| Video pixel   | `vp`        | ❌            | Renders a pixel using the coordinates in `vx0, vy0`                   |
-| Video text    | `vt`        | ❌            | Makes changes to the text register take effect.                       |
-| Video clear   | `vc`        | ❌            | Clears the video with the colour in the video colour (`vc`) register. |
-| Video line    | `vl`        | ❌            | Draw a line from `vx0,vy0` ➡️ `vx1,vy1`                                |
-| IO Flush      | `iof`       | ❌            | Flush the IO registers to the IO.                                     |
-| IO clear      | `ioc`       | ❌            | Sets all the IO to off (`0x00`), no calls to `vf` required.           |
-| Mouse move    | `mm`        | ✔️            | Fires whenever the mouse is moved on the screen                       |
-| Mouse down    | `md`        | ✔️            | Fires whenever a mouse button is pressed down.                        |
-| Mouse up      | `mu`        | ✔️            | Fires whenever a mouse button is pressed down.                        |
-| IO inputs     | `io08-io15` | ✔️            | Fires whenever the state (on/off, 0x01/0x00) of IO 08-15 changes.     |
-| Keyboard up   | `ku`        | ✔️            | Fires whenever a key goes up                                          |
-| Keyboard down | `kd`        | ✔️            | Fires whenever a key goes down                                        |
+| Name          | Symbol      | Subscribable | Description                                                                |
+| ------------- | ----------- | ------------ | -------------------------------------------------------------------------- |
+| Stop sound    | `ss`        | ❌            | Stops any sound                                                            |
+| Sound flush   | `sf`        | ❌            | Makes changes in sound registers take effect                               |
+| Video area    | `va`        | ❌            | Draw a rectangle from `vx0,vy0 ➡️ vx1,vy1`                                  |
+| Video pixel   | `vp`        | ❌            | Renders a pixel using the coordinates in `vx0, vy0`                        |
+| Video text    | `vt`        | ❌            | Makes changes to the text register take effect. Draws text at `vx0`,`vy0`. |
+| Video clear   | `vc`        | ❌            | Clears the video with the colour in the video colour (`vc`) register.      |
+| Video line    | `vl`        | ❌            | Draw a line from `vx0,vy0` ➡️ `vx1,vy1`                                     |
+| IO Flush      | `iof`       | ❌            | Flush the IO registers to the IO.                                          |
+| IO clear      | `ioc`       | ❌            | Sets all the IO to off (`0x00`), no calls to `vf` required.                |
+| Mouse move    | `mm`        | ✔️            | Fires whenever the mouse is moved on the screen                            |
+| Mouse down    | `md`        | ✔️            | Fires whenever a mouse button is pressed down.                             |
+| Mouse up      | `mu`        | ✔️            | Fires whenever a mouse button is pressed down.                             |
+| IO inputs     | `io08-io15` | ✔️            | Fires whenever the state (on/off, 0x01/0x00) of IO 08-15 changes.          |
+| Keyboard up   | `ku`        | ✔️            | Fires whenever a key goes up                                               |
+| Keyboard down | `kd`        | ✔️            | Fires whenever a key goes down                                             |
  
