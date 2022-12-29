@@ -3,7 +3,7 @@
 Getting started with goputer.
 
 If installing from source goto [here](#getting-started-from-source)
-If you it is already installed goto [here](#getting-started-after-installation)
+If you it is already installed goto [here](#getting-started-after-installation). If you want you can skip this and use goputer at [goputer.oscarcp.net](https://goputer.oscarcp.net).
 
 ----
 

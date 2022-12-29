@@ -18,10 +18,14 @@ The documentation for the design of goputer, and it's assembly language.
    - [General syntax](https://github.com/sccreeper/goputer/wiki/Syntax)
    - [Instructions](https://github.com/sccreeper/goputer/wiki/Instructions)
 
-**Design**
+**Architecture**
 
 - [VM design](https://github.com/sccreeper/goputer/wiki/VM%20Design)
-  - [Interrupts](https://github.com/sccreeper/goputer/wiki/Interrupts)
+- [Interrupts](https://github.com/sccreeper/goputer/wiki/Interrupts)
+
+**Advanced**
+
+- [Frontends](https://github.com/sccreeper/goputer/wiki/Frontends)
 - [Executable format](https://github.com/sccreeper/goputer/wiki/Executable%20format)
 
 ---
