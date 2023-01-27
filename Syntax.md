@@ -6,7 +6,7 @@ This page documents the basic syntax for assembly language & statements that are
 
 - [Compile time statements](#compile-time-statements)
   - [def](#def)
-  - [sub](#sub)
+  - [intsub](#intsub)
   - [import](#import)
 - [General syntax](#general-syntax)
   - [Comments](#comments)
@@ -17,7 +17,7 @@ This page documents the basic syntax for assembly language & statements that are
 
 ### Compile time statements
 
-Compile time statements like `def` and `sub`
+Compile time statements like `def` and `intsub`
 
 #### def
 
@@ -53,7 +53,7 @@ def file @file_path_relative_to_source
 
 ---
 
-#### sub
+#### intsub
 
 - Used for subscribing to interrupts.
 - Will be added to the jump table at compile time.
@@ -65,7 +65,7 @@ def file @file_path_relative_to_source
 // Handle keyboard down
 end
 
-sub kd keyboard_down
+intsub kd keyboard_down
 
 ```
 

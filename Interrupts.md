@@ -8,7 +8,7 @@
 
 Interrupts are events that can be called or subscribed to.
 
-Interrupts are called using the `int` instruction and subscribed to using the `sub` statement.
+Interrupts are called using the `int` instruction and subscribed to using the `intsub` statement.
 
 **Example**
 
@@ -16,9 +16,9 @@ Interrupts are called using the `int` instruction and subscribed to using the `s
 //Render a pixel on the screen (cause changes in vx0 and vy0 to take effect)
 int vp
 
-//Subscribe to the mouse move interrupt and jump to mouse_move when the mouse is moved.
+//Subscribe to the mouse move interrupt and call mouse_move when the mouse is moved.
 
-sub mm mouse_move
+intsub mm mouse_move
 ```
 
 ### List of interrupts
