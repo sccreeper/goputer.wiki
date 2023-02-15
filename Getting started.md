@@ -9,42 +9,7 @@ If you it is already installed goto [here](#getting-started-after-installation).
 
 ### Getting started from source
 
-#### 1) Installing the required dependencies
-
-- [Install Go](https://go.dev/doc/install)
-- Install the required development dependencies.
-    - [Beep (Oto)](https://github.com/hajimehoshi/oto#prerequisite)
-    - [Raylib](https://github.com/gen2brain/raylib-go#requirements)
-- [Mage](https://magefile.org/)
-
-#### 2) Cloning the source
-
-Clone the source from GitHub
-
-```
-git clone https://github.com/sccreeper/goputer
-```
-
-#### 3) Building the source
-
-```
-cd goputer
-mage dev
-```
-
-You can also run `mage all` if don't want to build the examples.
-
-#### 4) See if everything works
-
-```
-cd build
-./goputer run -f gp32 -e ./examples/hello_world
-```
-![](assets/hello_world_example.png)
-
-#### 5) What to do next
-
-Look at the next getting started section or try running more of the examples.
+Build the source using the instructions in [README.md](https://github.com/sccreeper/goputer/blob/main/README.md).
 
 ---
 
