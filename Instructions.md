@@ -9,23 +9,24 @@ For compile time specific statements like `sub` and `def` refer to **TODO**
 **Contents**
 - [Basic instructions](#basic-instructions)
   - [mov](#mov)
-  - [lda & sta](#lda--sta)
-  - [push & pop](#push--pop)
+  - [lda \& sta](#lda--sta)
+  - [push \& pop](#push--pop)
   - [jmp](#jmp)
   - [call](#call)
 - [Arithmetic instructions](#arithmetic-instructions)
-  - [add, mul, div & sub](#add-mul-div--sub)
-  - [incr & decr](#incr--decr)
+  - [add, mul, div \& sub](#add-mul-div--sub)
+  - [incr \& decr](#incr--decr)
   - [sqrt](#sqrt)
   - [pow](#pow)
+  - [mod](#mod)
 - [Logical instructions](#logical-instructions)
   - [cndjmp](#cndjmp)
   - [cndcall](#cndcall)
-  - [or, xor & and](#or-xor--and)
+  - [or, xor \& and](#or-xor--and)
   - [inv](#inv)
-  - [sl & sr](#sl--sr)
-  - [eq & neq](#eq--neq)
-  - [gt & lt](#gt--lt)
+  - [sl \& sr](#sl--sr)
+  - [eq \& neq](#eq--neq)
+  - [gt \& lt](#gt--lt)
 - [Miscellaneous instructions](#miscellaneous-instructions)
   - [hlt](#hlt)
   - [int](#int)
@@ -133,6 +134,8 @@ div r00 r1
 sub r00 r1
 ```
 
+The divide instruction will floor the decimal instead of rounding it.
+
 #### incr & decr
 
 - Increment or decrement value in register by 1.
@@ -186,6 +189,25 @@ pow r00 r01
 
 // a0 = 32
 ```
+
+#### mod
+
+Performs the modulo operation on two registers.
+
+```
+def x 10
+def y 5
+
+lda @x
+mov d0 r00
+
+lda @y
+mov d0 r01
+
+mod r01 r00
+```
+
+The accumulator, `a0`, will now equal 5 as 5/10 = 0.5
 
 ---
 
