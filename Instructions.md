@@ -19,6 +19,7 @@ For compile time specific statements like `sub` and `def` refer to **TODO**
   - [sqrt](#sqrt)
   - [pow](#pow)
   - [mod](#mod)
+  - [mod](#mod-1)
 - [Logical instructions](#logical-instructions)
   - [cndjmp](#cndjmp)
   - [cndcall](#cndcall)
@@ -31,6 +32,7 @@ For compile time specific statements like `sub` and `def` refer to **TODO**
   - [hlt](#hlt)
   - [int](#int)
   - [clr](#clr)
+  - [emi](#emi)
 
 ---
 
@@ -195,6 +197,27 @@ pow r00 r01
 Performs the modulo operation on two registers.
 
 ```
+def num 5
+def den 2
+
+lda @num
+mov d0 r00
+
+lda @den
+mov d0 r01
+
+mod r00 r01
+
+// 5/2 = 2.5
+// a0 = 5
+
+```
+
+#### mod
+
+Performs the modulo operation on two registers.
+
+```
 def x 10
 def y 5
 
@@ -349,3 +372,14 @@ clr r00
 
 // r00 = 0
 ```
+
+#### emi
+
+Interacts with the expansion module located at the bus location passed to it with a register.
+
+e.g.
+
+```
+emi r00
+```
+Will send all the data in d0 to the expansion module located at r00. The deafult expansion module located at r00 is the system module (on frontends that support expansion modules.)

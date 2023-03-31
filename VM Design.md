@@ -14,6 +14,7 @@ The design of some of the hardware and software elements of goputer.
 - [Video](#video)
 - [Sound](#sound)
 - [Interrupts](#interrupts)
+- [Expansion modules](#expansion-modules)
 - [Complete register list](#complete-register-list)
   - [General purpose registers](#general-purpose-registers)
   - [Video \& Sound registers](#video--sound-registers)
@@ -128,6 +129,43 @@ There are two types of interrupts in goputer.
 - Subscribable interrupts: Used for subscribing to certain events.
 
 More information on interrupts can be found [here](https://github.com/sccreeper/goputer/wiki/Interrupts).
+
+### Expansion modules
+
+Certain frontends for goputer support native and/or non-native expansion modules.
+
+Expansion modules are essentially extensions for goputer's "hardware" which provide special functionality.
+
+The default expansion module avialble on goputer is the system module, more information on how to use this can be found [here](#). The expansion module may not be supported by all frontends, see [here](./Frontends.md#frontends-and-expansion-modules).
+
+**Table of support for expansion modules**
+| Frontend        | Native support | Non-native support |
+| --------------- | -------------- | ------------------ |
+| gp32            | ✔️              | 🚧                  |
+| goputerpy       | ❌              | 🚧                  |
+| web<sup>1</sup> | ❌              | ❌                  |
+
+##### <sup>1</sup>The web frontend has it's own implementation of the system module. See [expansions_wasm.go](https://github.com/sccreeper/goputer/blob/main/pkg/expansions/expansions_wasm.go). <!-- omit in toc -->
+
+Basic expansion module interaction can be done with the following code.
+
+```
+def expansion_data <some bytes here>
+
+lda @expansion_data
+
+clr r00
+emi r00
+
+
+```
+
+This code will:
+
+1. Load the expansion arguemnents. (`lda`)
+2. Clear `r00` make sure the register is set to the location of the system module. (`clr`)
+3. Send the data to the module at location `r00`. (`emi`)
+4. Once the expansion module has processed that information, it will return the result of the instruction to `d0`.
 
 ### Complete register list
 

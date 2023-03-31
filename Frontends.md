@@ -9,6 +9,7 @@ Frontends follow a very simple architecture as illustrated in the diagram below.
 - [Frontend implementations](#frontend-implementations)
   - ["Direct API" implementation](#direct-api-implementation)
   - ["Proxy" implementation](#proxy-implementation)
+  - [Frontends and expansion modules](#frontends-and-expansion-modules)
 
 ### Frontend definition
 
@@ -35,3 +36,8 @@ In this case a shared library is written in Go, exposing the required methods/da
 For languages with the capability to load C shared libraries a shared library (`.so/.dll`) file is used. You can see an example of this in the [`goputerpy`](https://github.com/sccreeper/goputer/tree/main/frontends/goputerpy) frontend.
 
 For languages like JavaScript, where there is no C library loading (a requirement for this frontend was to run in a web browser) a library compiled to the WebAssembly format is used. An example of this implementation is can be found in the [`frontends/web`](https://github.com/sccreeper/goputer/tree/main/frontends/web) directory.
+
+#### Frontends and expansion modules
+
+Frontends can choose wether or not to support expansion modules. This is because of potential conflicts that might be involved when loading certain expansion modules.
+
