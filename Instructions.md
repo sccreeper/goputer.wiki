@@ -331,6 +331,29 @@ gt r00 r01
 //Is r00 less than r01
 lt r00 r01
 ```
+
+### Return instructions
+
+There are two instructions for "returning" from a call. These are `ret` and `iret`.
+
+`iret` is used for returning from an interrupt, doing this allows more interrupts to be handled - an internal in interrupt flag is disabled.
+
+`ret` is used for returning from any other instruction section that was entered using [`call`](#call) or [`cndcall`](#cndcall).
+
+These will result in unexpected behaivour if used in not used with a call instruction, for example:
+
+```
+
+:do_stuff
+ret
+end
+
+jmp @do_stuff
+
+```
+
+Because no value is pushed onto the call stack when jump is used, the return will either point to another address or in the case when the call stack is empty, point to a null (or rather zero) address.
+
 ---
 
 ### Miscellaneous instructions
