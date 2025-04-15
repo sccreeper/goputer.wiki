@@ -2,40 +2,38 @@
 
 **Contents**
 - [Overall executable format](#overall-executable-format)
+- [Header](#header)
 - [Data block format](#data-block-format)
-- [Jump block format](#jump-block-format)
 - [Interrupt table format](#interrupt-table-format)
 - [Instruction format](#instruction-format)
 - [Standalone executables](#standalone-executables)
 
 ### Overall executable format
 
-- The executable is split into blocks with 4 `0xFF` padding bytes between each block. A blank column in the table below indicates the position of the padding bytes.
+- The executable is split into several "blocks".
+- While being contigous in memory, each block has different data stored in it.
+- The file identifier is ignored when calculating offsets and sizes. It is also removed when loading a program into memory.
 
 - **All data is little endian.**
 
-- Order of the file header is the same as the data in the table.
+| File identifier | Header | Interrupt table | Definitions | Instructions |
+| - | - | - | - | - |
+| `GPTR` | 16 bytes | ($13 \times 6$) 78 bytes | Variable length | Variable length
 
-| File identifer  | File header with block indexes |     | Data block      |     | Jump block      |     | Interrupt table         |     | Instructions    |     |
-| --------------- | ------------------------------ | --- | --------------- | --- | --------------- | --- | ----------------------- | --- | --------------- | --- |
-| 4 bytes: `GPTR` | 16 bytes (4 x uint32)          |     | Variable length |     | Variable Length |     | 72 bytes (6 bytes x 12) |     | Variable length |     |
+### Header
 
+The header contains the locations of the start of the several blocks within the file as `uint32`'s. These locations are relative to the **start of the file minus the file identifer**, and do not include the size of the stack or other reserved regions of memory. It is laid out in the following order:
 
+1. Interrupt table start (always 16)
+2. Definition data start
+3. Instruction data start
+4. Instruction entry point
 
 ### Data block format
 
 | Data length `uint32` | Data            |
 | -------------------- | --------------- |
 | 4 bytes              | Variable length |
-
-### Jump block format
-
-- A jump block is the list of [instructions](#instruction-format) required for that jump statement.
-- Each 'block' is separated by 5 `0x0` bytes
-
-| Instructions           | Separator   |
-| ---------------------- | ----------- |
-| Variable multiple of 5 | 5 0x0 bytes |
 
 ### Interrupt table format
 

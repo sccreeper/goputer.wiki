@@ -27,15 +27,17 @@ This section outlines making your first program and the basics of using goputer.
 - Add a string & a colour definition to your file:
 
 ```
-def message "Hello World"
+#def message "Hello World"
 ```
 
 Definitions are goputer's way of embedding data that can be used when you run the program in the executable file. They can store numbers, bytes, and even files.
 
-- Then add a load instruction:
+- Then add a load instruction, and the entrypoint label (`start`):
 
 ```
 def message "Hello World"
+
+#label start
 
 lda @message
 
@@ -44,7 +46,9 @@ lda @message
 - Add a move instruction
 
 ```
-def message "Hello World"
+#def message "Hello World"
+
+#label start
 
 lda @message
 
@@ -56,7 +60,9 @@ This moves our text which we loaded into the data (d0) buffer into the video tex
 - Finally add a interrupt call
 
 ```
-def message "Hello World"
+#def message "Hello World"
+
+#label start
 
 lda @message
 
@@ -75,7 +81,7 @@ But using what we have learnt so far we can fix it by:
     <summary>Hint</summary>
     
     ```
-    def white 0xFFFFFFFF
+    #def white 0xFFFFFFFF
     ```
     
     </details>
@@ -104,8 +110,10 @@ But using what we have learnt so far we can fix it by:
 <summary> Show </summary>
 
 ```
-def message "Hello World"
-def white 0xFFFFFFFF
+#def message "Hello World"
+#def white 0xFFFFFFFF
+
+#label start
 
 lda @message
 mov d0 vt
@@ -131,9 +139,9 @@ This will output our bytecode file in the current working directory.
 We can now run our code by running:
 
 ```
-./goputer run -f gp32 -e hello_world
+./goputer run -f gp32 -e hello_world.gp
 ```
-This command tells the CLI that we want to run our `hello_world` program using the `gp32` frontend.
+This command tells the CLI that we want to run our `hello_world.gp` program using the `gp32` frontend.
 
 If it works you should get something like this:
 

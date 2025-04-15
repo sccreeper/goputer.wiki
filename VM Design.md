@@ -38,7 +38,7 @@ More information on the executable format and the assembly language can be found
 - In goputer there are two ways of changing the program flow, jump and call.
 - A jump is a **irreversible** change in program flow.
 - A call however is a **reversible** change in program flow.
-- I.E. you are expected to return from a call but not from a jump, if a jump ends without going calling or jumping somewhere else, the program and VM will crash.
+- I.E. you are expected to return from a call but not from a jump, if a jump ends without calling or jumping somewhere else, the VM will continue executing the following memory as if it were instruction data. This behaivour is useful when writing branches but not for anything else.
 
 Both have similar instructions:
 - Normal
@@ -48,8 +48,8 @@ Both have similar instructions:
 
 ### Memory
 
-- By default goputer has  65536 (2<sup>16</sup>, 65.5kb) bytes of memory, with the first 1280 bytes reserved (default stack size). 
-- This leaves the program with 64512bytes of addressable memory, starting at address `0x500`. 
+- By default goputer has  65536 (2<sup>16</sup>, 65.5kb) bytes of memory, with the first 1536 bytes reserved (default stack size). 
+- This leaves the program with 64512bytes of addressable memory (starting at `0x600`). 
 - The amount of memory can be changed by the frontend.
 - TODO: The program stack size can be specified by the user in the compiler.
 
@@ -150,7 +150,7 @@ The default expansion module avialble on goputer is the system module, more info
 Basic expansion module interaction can be done with the following code.
 
 ```
-def expansion_data <some bytes here>
+#def expansion_data <some bytes here>
 
 lda @expansion_data
 

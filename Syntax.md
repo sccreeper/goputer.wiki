@@ -11,7 +11,7 @@ This page documents the basic syntax for assembly language & statements that are
 - [General syntax](#general-syntax)
   - [Comments](#comments)
   - [General instruction format](#general-instruction-format)
-  - [Instruction blocks](#instruction-blocks)
+  - [Labels](#labels)
 
 ----
 
@@ -37,16 +37,19 @@ Compile time statements like `def` and `intsub`
   - Strings
   - Bytes (it is recommended you use this for [defining colours](VM%20Design#Video)).
 - Definitions can be referenced in instructions with the `@definition_name` syntax.
+- You can also embed files using `file:"file_path"`.
+- Regions in memory can be defined using `region:<region_size>`. This will increase the file size.
 
 
 ```
-def integer32 -100
-def unsigned_integer_32 100
-def float 0.5
-def string "Hello World"
-def byte 0xFF
-def bytes 0xFF00FFAA
-def file @file_path_relative_to_source
+#def integer32 -100
+#def unsigned_integer_32 100
+#def float 0.5
+#def string "Hello World"
+#def byte 0xFF
+#def bytes 0xFF00FFAA
+#def file file:"data.bin"
+#def region region:1024
 ```
 
 <sup>1</sup>The memory allocated by the compiler for each instruction is fixed, e.g. you can't move a string with length 8 bytes to a location previously occupied by a uint32, 4 bytes. 
@@ -61,11 +64,11 @@ def file @file_path_relative_to_source
 
 ```
 
-:keyboard_down
+#label keyboard_down
 // Handle keyboard down
-end
+iret
 
-intsub kd keyboard_down
+#intsub kd keyboard_down
 
 ```
 
@@ -80,13 +83,15 @@ intsub kd keyboard_down
 
 ##### colours.gpasm <!-- omit in toc -->
 ```
-def white 0xFFFFFFFF
-def black 0x00000000
+#def white 0xFFFFFFFF
+#def black 0x00000000
 ```
 ##### main.gpasm <!-- omit in toc -->
 
 ```
-import "colours.gpasm"
+#import "colours.gpasm"
+
+#label start
 
 lda @white
 mov d0 vc
@@ -112,7 +117,7 @@ mov r00 r01 //This comment will cause an error because it shares a line with an 
 
 #### General instruction format
 
-Instructions will begin with the instruction itself, being followed by 1 or 2 arguments depending on the instruction. 
+Instructions will begin with the instruction itself, being followed by 0 - 2 arguments depending on the instruction. 
 
 Most instructions require two arguements.
 
@@ -127,21 +132,26 @@ or
 **Example:**
 
 ```
-// Typical two arguement instruction
+// Typical two argument instruction
 mov r00 r01
-// Typical one arguemnt instruction
+
+// Typical one argument instruction
 lda @definition
+
+// Typical zero argument instruction
+
+iret
 ```
 
-#### Instruction blocks
+#### Labels
 
-Instruction blocks are started with the name of the block preceeded by a colon `:` and end with a compile time `end` statement.
-
-They are used with jump and call instructions.
+Labels are used to denote places in code where you can jump/call to. You can jump/call anywhere in memory, to do this pass a register in as the arguement instead of a label. When you are expecting a label to be called by an interrupt it is good to put a `iret` instruction at the end of the block of instructions. Without this the runtime will keep marching on into memory.
 
 ```
-:block
+#label write_text
 mov r00 vt
 int vt
-end
+iret
+
+#intsub mm write_text
 ```

@@ -13,13 +13,17 @@ Interrupts are called using the `int` instruction and subscribed to using the `i
 **Example**
 
 ```
+#label mouse_move
 //Render a pixel on the screen (cause changes in vx0 and vy0 to take effect)
 int vp
+iret
 
 //Subscribe to the mouse move interrupt and call mouse_move when the mouse is moved.
 
-intsub mm mouse_move
+#intsub mm mouse_move
 ```
+
+When code is stopped for an interrupt, an internal flag is enabled which blocks the handling of further interrupts until the `iret` instruction is used. If any other interrupts are registered during this period they are placed on a first-in-first-out queue.
 
 ### List of interrupts
 

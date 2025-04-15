@@ -2,7 +2,7 @@
 
 This file contains documentation for all the instructions that are handled by goputer.
 
-For compile time specific statements like `sub` and `def` refer to **TODO**
+For compile time specific statements like `intsub` and `def` refer to [Syntax](Syntax).
 
 ---
 
@@ -19,7 +19,6 @@ For compile time specific statements like `sub` and `def` refer to **TODO**
   - [sqrt](#sqrt)
   - [pow](#pow)
   - [mod](#mod)
-  - [mod](#mod-1)
 - [Logical instructions](#logical-instructions)
   - [cndjmp](#cndjmp)
   - [cndcall](#cndcall)
@@ -28,6 +27,7 @@ For compile time specific statements like `sub` and `def` refer to **TODO**
   - [sl \& sr](#sl--sr)
   - [eq \& neq](#eq--neq)
   - [gt \& lt](#gt--lt)
+- [Return instructions](#return-instructions)
 - [Miscellaneous instructions](#miscellaneous-instructions)
   - [hlt](#hlt)
   - [int](#int)
@@ -47,6 +47,8 @@ Copies the value of one register to another:
 mov r00 r1
 ```
 
+When used with a buffer such as `v0` or `d0`, the first 4 bytes of the buffer are copied into the register as a `uint32`. This is vice versa when copying from register to buffer.
+
 #### lda & sta
 
 - `lda` - loads a value of a memory address into `d0`.
@@ -57,18 +59,20 @@ If a register is passed as a arg, it will use that register value as the number 
 **Usage:**
 
 ```
-def byte_length 32
-def addr 4096
+#def byte_length 32
+#def addr 4096
+
+#label start
 
 //Load the value of byte_length into d0
-lda @byte_length
+lda @addr
 mov d0 r00
 
-lda @addr
-mov d0 dp
+lda @byte_length
+mov d0 r01
 
-//Load 4 bytes from address 4096
-lda r00
+//Load 32 bytes from address 4096 into d0
+lda r00 r01
 
 ```
 
@@ -90,11 +94,10 @@ Jumps to specified instruction block **irreversibly**.
 Jumps should be used for situations like loops.
 
 ```
-:test
+#label test
 //Do something
-end
 
-jmp test
+jmp @test
 ```
 #### call
 
@@ -103,13 +106,13 @@ Calls specified instruction block **reversibly**.
 Calls should be used for situations where you are returning from the code executed, **not** for loops.
 
 ```
-:test
+#label test
 //Do something
-end
+ret
 
-call test
+call @test
 
-//Code executed after call has ended.
+// Code executed after call has ended.
 ```
 
 ---
@@ -144,7 +147,7 @@ The divide instruction will floor the decimal instead of rounding it.
 - The result from this won't be passed to the accumulator, instead being applied directly to register.
 
 ```
-def x 100s
+#def x 100
 
 lda @x
 mov d0 r00
@@ -164,7 +167,7 @@ decr r00
 Square roots the value in a register.
 
 ```
-def x 64
+#def x 64
 
 lda @x
 mov d0 r00
@@ -179,8 +182,8 @@ sqrt r00
 Raises a register to the power of another register.
 
 ```
-def base 2
-def power 5
+#def base 2
+#def power 5
 
 lda @base
 mov d0 r00
@@ -197,29 +200,8 @@ pow r00 r01
 Performs the modulo operation on two registers.
 
 ```
-def num 5
-def den 2
-
-lda @num
-mov d0 r00
-
-lda @den
-mov d0 r01
-
-mod r00 r01
-
-// 5/2 = 2.5
-// a0 = 5
-
-```
-
-#### mod
-
-Performs the modulo operation on two registers.
-
-```
-def x 10
-def y 5
+#def x 10
+#def y 5
 
 lda @x
 mov d0 r00
@@ -236,7 +218,7 @@ The accumulator, `a0`, will now equal 5 as 5/10 = 0.5
 
 ### Logical instructions
 
-All logical instructions, outputs go to `a0`
+For all logical instructions, their outputs go to `a0`.
 
 #### cndjmp
 
@@ -288,9 +270,9 @@ inv r00
 Shift register x bits left or right, leave result in accumulator.
 
 ```
-def x 4
-def y 8
-def z 16
+#def x 4
+#def y 8
+#def z 16
 
 lda @x
 mov d0 r14
@@ -344,7 +326,9 @@ These will result in unexpected behaivour if used in not used with a call instru
 
 ```
 
-:do_stuff
+// Incorrect usage of ret.
+
+#label do_stuff
 ret
 end
 
@@ -353,6 +337,8 @@ jmp @do_stuff
 ```
 
 Because no value is pushed onto the call stack when jump is used, the return will either point to another address or in the case when the call stack is empty, point to a null (or rather zero) address.
+
+It is important to note that the above code will still compile, however it will result in undefined behaivour.
 
 ---
 
@@ -369,7 +355,9 @@ def second 1000
 
 lda @second
 
-hlt d0
+mov d0 r00
+
+hlt r00
 ```
 
 #### int
