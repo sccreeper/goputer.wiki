@@ -12,14 +12,15 @@ This page documents the basic syntax for assembly language & statements that are
   - [Comments](#comments)
   - [General instruction format](#general-instruction-format)
   - [Labels](#labels)
+  - [Immediates](#immediates)
 
 ----
 
-### Compile time statements
+## Compile time statements
 
 Compile time statements like `def` and `intsub`
 
-#### def
+### def
 
 - Define statement, used for defining constants/variables<sup>1</sup> at the beginnnig of the assembly file.
 - It can also be used for embedding binary files.
@@ -56,7 +57,7 @@ Compile time statements like `def` and `intsub`
 
 ---
 
-#### intsub
+### intsub
 
 - Used for subscribing to interrupts.
 - Will be added to the jump table at compile time.
@@ -72,12 +73,9 @@ iret
 
 ```
 
-#### import
+### import
 
-- Used for importing symbols from other files.
-- It can't be used to import:
-  - Interrupt subscriptions
-  - Instructions that aren't in instruction blocks.
+More on importing can be found [here](/Files%20and%20importing.md#importing).
 
 **Example:**
 
@@ -101,11 +99,11 @@ int vc
 
 ---
 
-### General syntax
+## General syntax
 
 The general syntax for the assembly language.
 
-#### Comments
+### Comments
 
 Comments can't share a line with an instruction and start with `//`
 
@@ -115,9 +113,11 @@ Comments can't share a line with an instruction and start with `//`
 mov r00 r01 //This comment will cause an error because it shares a line with an instruction.
 ```
 
-#### General instruction format
+### General instruction format
 
 Instructions will begin with the instruction itself, being followed by 0 - 2 arguments depending on the instruction. 
+
+For instructions that can have immediate arguements see [immediates](#immediates).
 
 Most instructions require two arguements.
 
@@ -143,7 +143,7 @@ lda @definition
 iret
 ```
 
-#### Labels
+### Labels
 
 Labels are used to denote places in code where you can jump/call to. You can jump/call anywhere in memory, to do this pass a register in as the arguement instead of a label. When you are expecting a label to be called by an interrupt it is good to put a `iret` instruction at the end of the block of instructions. Without this the runtime will keep marching on into memory.
 
@@ -155,3 +155,63 @@ iret
 
 #intsub mm write_text
 ```
+
+### Immediates
+
+**TLDR;**
+- Only 1 immediate value per instruction.
+- Expressions evaluate from left to right.
+- Maximum size of 26 bits when including a register as well.
+- Labels = Address, Definitions = Value.
+
+An immediate value can be used in an instruction as follows:
+
+```
+add r00 $64
+```
+
+This will add `64` to whatever value is in `r00`.
+
+Simple expressions can also be used in immediate values:
+
+```
+add r00 $64/8+2
+```
+
+As expressions evaluate from left to right, not following operator precedence (brackets are not supported), this will evaluate to:
+
+```
+64 / 8 + 2
+8 + 2
+10
+```
+
+Labels and definitions can also be used in immediate values. Including definitions is useful for when you want to repeat a constant value, however the definition value will still be included in the static stack.
+
+When including a definition, the **value** of the definition is used (similar to `lda` followed by `mov`), when including a label the **address** is used.
+
+Note that for definitions the value is the first 4 bytes as a uint32. The value can still be used in expressions.
+
+```
+#def sixtyfour 64
+
+// r00 is now equal to 128
+mov $d:sixtyfour+64 r00
+
+```
+
+As for labels, make sure that any arithmetic results in a [multiple of 5](/Executable%20format.md#instruction-format), or the address corresponds to an instruction. If not this will result in unexpected behaivour (instructions will decode incorrectly, etc).
+
+```
+#label start
+
+// +0
+add r00 r01
+// +5
+mov a0 r01
+// + 10
+add r01 r00
+
+jmp $l:start+5
+```
+

@@ -7,6 +7,7 @@ For compile time specific statements like `intsub` and `def` refer to [Syntax](S
 ---
 
 **Contents**
+- [Instruction table](#instruction-table)
 - [Basic instructions](#basic-instructions)
   - [mov](#mov)
   - [lda \& sta](#lda--sta)
@@ -35,6 +36,43 @@ For compile time specific statements like `intsub` and `def` refer to [Syntax](S
   - [emi](#emi)
 
 ---
+
+### Instruction table
+
+| Instruction                  | Description                                             | Result?            | Supports immediates? | Arguments |
+| ---------------------------- | ------------------------------------------------------- | ------------------ | -------------------- | --------- |
+| [mov](#mov)                  | Copies value from one register to another               | No                 | Yes, first argument  | 2         |
+| [lda](#lda--sta)             | Loads a value into d0                                   | `d0`               | Yes, both arguments  | 1-2       |
+| [sta](#lda--sta)             | Stores a value from d0                                  | `d0`               | Yes both arguments   | 1-2       |
+| [push](#push--pop)           | Pushes a value onto the stack                           | No                 | Yes                  | 1         |
+| [pop](#push--pop)            | Pops a value from the stack                             | Register specified | No                   | 1         |
+| [jmp](#jmp)                  | Jumps to the specified address                          | No                 | Yes                  | 1         |
+| [call](#call)                | Calls the specified address                             | No                 | Yes                  | 1         |
+| [add](#add-mul-div--sub)     | Adds the values in registers                            | `a0`               | Yes, second argument | 1         |
+| [mul](#add-mul-div--sub)     | Multiply values in registers                            | `a0`               | Yes, second argument | 1         |
+| [div](#add-mul-div--sub)     | Divide values in registers                              | `a0`               | Yes, both arguments  | 2         |
+| [sub](#add-mul-div--sub)     | Subtract values in registers                            | `a0`               | Yes, both arguments  | 2         |
+| [incr](#incr--decr)          | Increments a register by one                            | Register specified | No                   | 1         |
+| [decr](#incr--decr)          | Decrements a register by one                            | Register specified | No                   | 1         |
+| [sqrt](#sqrt)                | Square root                                             | `a0`               | Yes                  | 1         |
+| [pow](#pow)                  | Raises a register to another                            | `a0`               | Yes, both arguments  | 2         |
+| [mod](#mod)                  | Performs the modulo operation on two registers          | `a0`               | Yes, both arguments  | 2         |
+| [cndjmp](#cndjmp)            | Conditionally jumps if `a0` is >1                       | No                 | Yes                  | 1         |
+| [cndcall](#cndcall)          | Conditionally calls if `a0` is >1                       | No                 | Yes                  | 1         |
+| [or](#or-xor--and)           | Bitwise OR                                              | `a0`               | Yes, second argument | 2         |
+| [xor](#or-xor--and)          | Bitwise XOR                                             | `a0`               | Yes, second argument | 2         |
+| [and](#or-xor--and)          | Bitwise AND                                             | `a0`               | Yes, second argument | 2         |
+| [inv](#inv)                  | Bitwise NOT                                             | `a0`               | No                   | 1         |
+| [sl](#sl--sr)                | Bit-shift left                                          | `a0`               | Yes, second argument | 2         |
+| [sr](#sl--sr)                | Bit-shift right                                         | `a0`               | Yes, second argument | 2         |
+| [eq](#eq--neq)               | Equals                                                  | `a0`               | Yes, second argument | 2         |
+| [neq](#eq--neq)              | Not equals                                              | `a0`               | Yes, second argument | 2         |
+| [ret](#return-instructions)  | Return from a call                                      | No                 | No                   | 0         |
+| [iret](#return-instructions) | Returns from a interrupt call                           | No                 | No                   | 0         |
+| [hlt](#hlt)                  | Halts CPU for specified number of milliseconds          | No                 | Yes                  | 1         |
+| [clr](#clr)                  | Clears a register or buffer, setting it's value to zero | Register specified | No                   | 1         |
+| [emi](#emi)                  | Send data to the specified expansion module             | Usually `d0`       | Yes                  | 1         |
+
 
 ### Basic instructions
 

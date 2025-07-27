@@ -13,7 +13,9 @@ Frontends follow a very simple architecture as illustrated in the diagram below.
 
 ### Frontend definition
 
-A frontend is the part of goputer that a user interacts with when running their code. It shows and outputs from their code (video/I**O**/sound) and takes in any inputs (mouse/keyboard/**I**O). The frontend does this by interfacing with the runtime.
+A frontend is the part of goputer that a user interacts with when running their code. It shows and outputs from their code (video/I**O**/sound) and takes in any inputs (mouse/keyboard/**I**O). The frontend does this by interfacing with the runtime. 
+
+The frontend doesn't handle any rendering as such, this is instead handled by the runtime in software and the framebuffer is passed to the frontend.
 
 ### Frontend implementations
 

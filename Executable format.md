@@ -16,9 +16,9 @@
 
 - **All data is little endian.**
 
-| File identifier | Header | Interrupt table | Definitions | Instructions |
-| - | - | - | - | - |
-| `GPTR` | 16 bytes | ($13 \times 6$) 78 bytes | Variable length | Variable length
+| File identifier | Header   | Interrupt table          | Definitions     | Instructions    |
+| --------------- | -------- | ------------------------ | --------------- | --------------- |
+| `GPTR`          | 16 bytes | ($13 \times 6$) 78 bytes | Variable length | Variable length |
 
 ### Header
 
@@ -47,9 +47,23 @@ The header contains the locations of the start of the several blocks within the 
 
 ### Instruction format
 
-| Opcode   | Data `uint32` or 2 `uint16`, instruction dependent |
-| -------- | -------------------------------------------------- |
-| 1st byte | Last 4 bytes                                       |
+The format of the instruction depends on whether or not any immediate values are present. In all cases this is marked by 2 flag bits at the beginning of the instruction.
+
+| First arg immediate? | Second arg immediate? | Opcode bits |
+| -------------------- | --------------------- | ----------- |
+| 1 bit                | 1 bit                 | 6 bits      |
+
+In the case that the instruction contains an immediate value it is formatted as follows:
+
+| Opcode | Register bits | Value bits |
+| ------ | ------------- | ---------- |
+| 8 bits | 6 bits        | 26 bits    |
+
+Otherwise, it is formatted as so:
+
+| Opcode | Data `uint32` or 2 `uint16`, instruction dependent |
+| ------ | -------------------------------------------------- |
+| 8 bits | 32 bits                                            |
 
 ### Standalone executables
 

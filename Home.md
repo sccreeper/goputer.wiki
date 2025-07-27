@@ -9,24 +9,24 @@ The documentation for the design of goputer, and it's assembly language.
 **Getting started**
 
 - [Getting started](Getting%20started)
-- [goputer CLI](https://github.com/sccreeper/goputer/wiki/CLI)
+- [goputer CLI](/CLI.md)
 - [Examples](https://github.com/sccreeper/goputer/tree/main/examples)
 
 **Assembly language**
 
-- Assembly language docs
-   - [General syntax](https://github.com/sccreeper/goputer/wiki/Syntax)
-   - [Instructions](https://github.com/sccreeper/goputer/wiki/Instructions)
+ - [Syntax](/Syntax.md)
+ - [Instructions](/Instructions.md)
+ - [Files and importing](/Files%20and%20importing.md)
 
 **Architecture**
 
-- [VM design](https://github.com/sccreeper/goputer/wiki/VM%20Design)
-- [Interrupts](https://github.com/sccreeper/goputer/wiki/Interrupts)
+- [VM design](/VM%20Design.md)
+- [Interrupts](/Interrupts.md)
 
 **Advanced**
 
-- [Frontends](https://github.com/sccreeper/goputer/wiki/Frontends)
-- [Executable format](https://github.com/sccreeper/goputer/wiki/Executable%20format)
+- [Frontends](/Frontends.md)
+- [Executable format](/Executable%20format.md)
 
 ---
 
