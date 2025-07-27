@@ -75,7 +75,7 @@ iret
 
 ### import
 
-More on importing can be found [here](/Files%20and%20importing.md#importing).
+More on importing can be found [here](Files-and-importing#importing).
 
 **Example:**
 
@@ -200,7 +200,7 @@ mov $d:sixtyfour+64 r00
 
 ```
 
-As for labels, make sure that any arithmetic results in a [multiple of 5](/Executable%20format.md#instruction-format), or the address corresponds to an instruction. If not this will result in unexpected behaivour (instructions will decode incorrectly, etc).
+As for labels, make sure that any arithmetic results in a [multiple of 5](Executable-format#instruction-format), or the address corresponds to an instruction. If not this will result in unexpected behaivour (instructions will decode incorrectly, etc).
 
 ```
 #label start

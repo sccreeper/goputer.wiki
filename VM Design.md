@@ -12,6 +12,7 @@ The design of some of the hardware and software elements of goputer.
 - [Important registers](#important-registers)
 - [I/O](#io)
 - [Video](#video)
+  - [Polygon format](#polygon-format)
 - [Sound](#sound)
 - [Interrupts](#interrupts)
 - [Expansion modules](#expansion-modules)
@@ -31,7 +32,7 @@ However the specifications of things like video, sound & memory can be changed t
 
 Executables are compiled from a custom assembly language and are then executed in the virtual machine.
 
-More information on the executable format and the assembly language can be found [here](https://github.com/sccreeper/goputer/wiki/Syntax) and [here](https://github.com/sccreeper/goputer/wiki/Executable%20format) respectively.
+More information on the executable format and the assembly language can be found [here](Syntax) and [here](Executable-format) respectively.
 
 ### Jumping & Calling
 
@@ -48,16 +49,21 @@ Both have similar instructions:
 
 ### Memory
 
-- By default goputer has  65536 (2<sup>16</sup>, 65.5kb) bytes of memory, with the first 1536 bytes reserved (default stack size). 
-- This leaves the program with 64512bytes of addressable memory (starting at `0x600`). 
-- The amount of memory can be changed by the frontend.
-- TODO: The program stack size can be specified by the user in the compiler.
+The memory layout is as follows:
+
+| Video buffer                  | Data stack        | Call stack       | Executable      |
+| ----------------------------- | ----------------- | ---------------- | --------------- |
+| $320\times240\times3=230,400$ | $4\times256=1024$ | $4\times128=512$ | Variable length |
+
+
+- goputer has 65536 (2<sup>16</sup>, 65.5kb) bytes of memory, with the first 1536 bytes reserved (default stack size). 
+- This leaves the program with 64512bytes of usable memory. The video buffer can also be addressed but it is recommended to only use this for drawing, and not for storing data.
 
 ### Stack
 
-By default the stack is 1280 bytes.
+By default the stack is 1536 bytes.
 
-This consists of 1024 bytes for the data stack (256 uint32) and 256 bytes for the return address/call stack (64 uint32).
+This consists of 1024 bytes for the data stack (256 uint32) and 512 bytes for the return address/call stack (128 uint32).
 
 ### Registers
 
@@ -99,7 +105,7 @@ sub io08 jmp_here
 
 ### Video
 
-The display resolution by default is 640 x 480 (VGA).
+The display resolution by default is 320 x 240. The frame buffer size is $320\times240\times3=230,400$ bytes.
 
 Colours are stored as RGBA uint32.
 
@@ -110,6 +116,24 @@ Colours are stored as RGBA uint32.
 ```
 
 When you call the `vt` (video text interrupt), the values in `vx0` and `vy0` are used as coordinates for drawing the text.
+
+All rendering takes place in software, the framebuffer output is then shown by the frontend.
+
+#### Polygon format
+
+When using the `vp` (video polygon) interrupt, polygon data can be specified as follows:
+
+| Size | Vertex 1 | Vertex 2 | Vertex 3 | ... |
+| ---- | -------- | -------- | -------- | --- |
+| 3    | 0,0      | 64,0     | 32,32    | ... |
+
+In practice this would be encoded as:
+
+```
+#def poly 0x03_0000_4000_2020
+```
+
+Polygons are limited to 63 vertices as all data must be stored in the data buffer at the time of rendering.
 
 ### Sound
 
@@ -128,7 +152,7 @@ There are two types of interrupts in goputer.
 - Callable interrupts: Used for triggering certain functionality in goputer.
 - Subscribable interrupts: Used for subscribing to certain events.
 
-More information on interrupts can be found [here](https://github.com/sccreeper/goputer/wiki/Interrupts).
+More information on interrupts can be found [here](Interrupts).
 
 ### Expansion modules
 
@@ -136,7 +160,7 @@ Certain frontends for goputer support native and/or non-native expansion modules
 
 Expansion modules are essentially extensions for goputer's "hardware" which provide special functionality.
 
-The default expansion module avialble on goputer is the system module, more information on how to use this can be found [here](#). The expansion module may not be supported by all frontends, see [here](./Frontends.md#frontends-and-expansion-modules).
+The default expansion module available on goputer is the system module, more information on how to use this can be found [here](#). The expansion module may not be supported by all frontends, see [here](Frontends#frontends-and-expansion-modules).
 
 **Table of support for expansion modules**
 | Frontend        | Native support | Non-native support |

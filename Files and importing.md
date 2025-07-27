@@ -14,7 +14,7 @@ When including a binary file, such as with a statement like `#def my_file file:"
 
 ## Importing
 
-Some of this is as detailed in [Syntax](/Syntax.md#import). This section details the technical information of importing.
+Some of this is as detailed in [Syntax](Syntax#import). This section details the technical information of importing.
 
 As a reminder other source files can be imported using the following syntax:
 
