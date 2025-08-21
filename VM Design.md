@@ -21,6 +21,7 @@ The design of some of the hardware and software elements of goputer.
   - [Video \& Sound registers](#video--sound-registers)
   - [Keyboard \& mouse registers](#keyboard--mouse-registers)
   - [IO registers](#io-registers)
+- [Keyboard mappings](#keyboard-mappings)
 
 ### Hardware & Architecture
 
@@ -156,11 +157,9 @@ More information on interrupts can be found [here](Interrupts).
 
 ### Expansion modules
 
-Certain frontends for goputer support native and/or non-native expansion modules.
+Goputer supports expansion modules which can provide extensibility to the VM. Frontends can utilise the default expansion module implementation (recommended) or use their own - for more information see the expansion section in [Frontends](Frontends#frontends-and-expansion-modules).
 
-Expansion modules are essentially extensions for goputer's "hardware" which provide special functionality.
-
-The default expansion module available on goputer is the system module, more information on how to use this can be found [here](#). The expansion module may not be supported by all frontends, see [here](Frontends#frontends-and-expansion-modules).
+For more information on expansion modules see [expansions](Expansions).
 
 **Table of support for expansion modules**
 | Frontend        | Native support | Non-native support |
@@ -239,6 +238,8 @@ This code will:
 | Mouse Y          | `my`   | Mouse Y position                   |
 | Mouse button     | `mb`   | Current mouse button being pressed |
 
+Another helpful section is [keyboard mappings](#keyboard-mappings)
+
 #### IO registers
 
 The output registers are read & write.
@@ -262,3 +263,8 @@ The input registers are read-only.
 | IO 13 | `io13` | Input       |
 | IO 14 | `io14` | Input       |
 | IO 15 | `io15` | Input       |
+
+### Keyboard mappings
+
+goputer has it's own keyboard mappings, modelled after the keys on a standard 104 key ANSI keyboard. The keys and their respective mappings are listed below:
+

@@ -41,5 +41,4 @@ For languages like JavaScript, where there is no C library loading (a requiremen
 
 #### Frontends and expansion modules
 
-Frontends can choose wether or not to support expansion modules. This is because of potential conflicts that might be involved when loading certain expansion modules.
-
+Frontends can choose to have custom expansion module implementations or used the existing implementation provided by the `pkg/expansions` package. It is recommended to have at least a system module with feature parity with the default system module implemented. A good example of a frontend which has it's own expansion module implementation is the web frontend.

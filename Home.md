@@ -23,6 +23,7 @@ The documentation for the design of goputer, and it's assembly language.
 
 - [VM design](VM-Design)
 - [Interrupts](Interrupts)
+- [Expansions](Expansions)
 
 **Advanced**
 

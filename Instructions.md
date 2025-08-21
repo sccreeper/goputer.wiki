@@ -85,9 +85,10 @@ Copies the value of one register to another:
 mov r00 r1
 ```
 
-When used with a buffer such as `v0` or `d0`, the first 4 bytes of the buffer are copied into the register as a `uint32`. This is vice versa when copying from register to buffer.
+When used with a buffer such as `v0` or `d0`, the first 4 bytes of the buffer are copied into the register as a `uint32`. When copying from a register to a buffer the value of `dl` is used to determine how many bytes are copied. In this case `dl` can be 1-4. A value of zero in `dl` will result in 4 bytes being copied, same with a value greater than 4.
 
 #### lda & sta
+<sup>load address and store address</sup>
 
 - `lda` - loads a value of a memory address into `d0`.
 - `sta` - copies the value of `d0` into the specified memory address.
@@ -180,6 +181,7 @@ sub r00 r1
 The divide instruction will floor the decimal instead of rounding it.
 
 #### incr & decr
+<sup>increment and decrement</sup>
 
 - Increment or decrement value in register by 1.
 - The result from this won't be passed to the accumulator, instead being applied directly to register.
@@ -216,6 +218,7 @@ sqrt r00
 ```
 
 #### pow
+<sup>power</sup>
 
 Raises a register to the power of another register.
 
@@ -234,6 +237,7 @@ pow r00 r01
 ```
 
 #### mod
+<sup>modulo</sup>
 
 Performs the modulo operation on two registers.
 
@@ -294,6 +298,7 @@ and r00 r1
 ```
 
 #### inv
+<sup>invert</sup>
 
 Equivalent to a bitwise NOT operation
 
@@ -304,6 +309,7 @@ inv r00
 ```
 
 #### sl & sr
+<sup>shift left and shift right</sup>
 
 Shift register x bits left or right, leave result in accumulator.
 
@@ -354,7 +360,7 @@ lt r00 r01
 
 ### Return instructions
 
-There are two instructions for "returning" from a call. These are `ret` and `iret`.
+There are two instructions for "returning" from a call. These are `ret` (return) and `iret` (interrupt return).
 
 `iret` is used for returning from an interrupt, doing this allows more interrupts to be handled - an internal in interrupt flag is disabled.
 
@@ -385,6 +391,7 @@ It is important to note that the above code will still compile, however it will 
 Miscellaneous CPU specific instructions
 
 #### hlt
+<sup>halt</sup>
 
 Halt the CPU for a specified number of milliseconds.
 
@@ -399,6 +406,7 @@ hlt r00
 ```
 
 #### int
+<sup>interrupt</sup>
 
 Call an interrupt from the [supported interrupts](Interrupts).
 
@@ -408,6 +416,7 @@ int iof
 ```
 
 #### clr
+<sup>clear</sup>
 
 Clears a register or buffer to 0.
 
@@ -423,6 +432,7 @@ clr r00
 ```
 
 #### emi
+<sup>expansion module interact</sup>
 
 Interacts with the expansion module located at the bus location passed to it with a register.
 
@@ -431,4 +441,5 @@ e.g.
 ```
 emi r00
 ```
-Will send all the data in d0 to the expansion module located at r00. The deafult expansion module located at r00 is the system module (on frontends that support expansion modules.)
+
+Will send all the data in d0 to the expansion module located at r00. The default expansion module located at location `0x00` is the system module. The result will be sent to `d0`, nothing will happen if the length of the return value is zero. More information on expansions can be found [here](Expansions).

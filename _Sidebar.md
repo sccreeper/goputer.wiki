@@ -15,6 +15,7 @@
 
 - [VM design](VM-Design)
 - [Interrupts](Interrupts)
+- [Expansions](Expansions)
 
 **Advanced**
 
