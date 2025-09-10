@@ -20,6 +20,8 @@
 | --------------- | -------- | ------------------------ | --------------- | --------------- |
 | `GPTR`          | 16 bytes | ($13 \times 6$) 78 bytes | Variable length | Variable length |
 
+When the program is loading into memory, the file identifier (`GPTR`) is discarded. Any offsets in the file do not include the length of the identifier.
+
 ### Header
 
 The header contains the locations of the start of the several blocks within the file as `uint32`'s. These locations are relative to the **start of the file minus the file identifer**, and do not include the size of the stack or other reserved regions of memory. It is laid out in the following order:
