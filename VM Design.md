@@ -266,5 +266,113 @@ The input registers are read-only.
 
 ### Keyboard mappings
 
-goputer has it's own keyboard mappings, modelled after the keys on a standard 104 key ANSI keyboard. The keys and their respective mappings are listed below:
+goputer has it's own keyboard mappings, modelled after the keys on a standard 104 key ANSI keyboard. This is to ensure compatibility between multiple frontends/platforms. Zero is reserved for an unknown key, i.e. it doesn't exist in the standard keycode mappings. Frontends are expected to map their platform specific keycodes to this table.
 
+The keys and their respective mappings are listed below (taken from [goputer/pkg/constants/keycodes.go](https://github.com/sccreeper/goputer/blob/main/pkg/constants/keycodes.go)):
+
+| Key Name        | Key Code | Character |
+|-----------------|----------|-----------|
+| KeyA            | 1        | A         |
+| KeyB            | 2        | B         |
+| KeyC            | 3        | C         |
+| KeyD            | 4        | D         |
+| KeyE            | 5        | E         |
+| KeyF            | 6        | F         |
+| KeyG            | 7        | G         |
+| KeyH            | 8        | H         |
+| KeyI            | 9        | I         |
+| KeyJ            | 10       | J         |
+| KeyK            | 11       | K         |
+| KeyL            | 12       | L         |
+| KeyM            | 13       | M         |
+| KeyN            | 14       | N         |
+| KeyO            | 15       | O         |
+| KeyP            | 16       | P         |
+| KeyQ            | 17       | Q         |
+| KeyR            | 18       | R         |
+| KeyS            | 19       | S         |
+| KeyT            | 20       | T         |
+| KeyU            | 21       | U         |
+| KeyV            | 22       | V         |
+| KeyW            | 23       | W         |
+| KeyX            | 24       | X         |
+| KeyY            | 25       | Y         |
+| KeyZ            | 26       | Z         |
+| KeySpace        | 27       | (space)   |
+| KeyDigit1       | 28       | 1         |
+| KeyDigit2       | 29       | 2         |
+| KeyDigit3       | 30       | 3         |
+| KeyDigit4       | 31       | 4         |
+| KeyDigit5       | 32       | 5         |
+| KeyDigit6       | 33       | 6         |
+| KeyDigit7       | 34       | 7         |
+| KeyDigit8       | 35       | 8         |
+| KeyDigit9       | 36       | 9         |
+| KeyDigit0       | 37       | 0         |
+| KeyMinus        | 38       | -         |
+| KeyEquals       | 39       | =         |
+| KeyBracketLeft  | 40       | [         |
+| KeyBracketRight | 41       | ]         |
+| KeySemicolon    | 42       | ;         |
+| KeyQuote        | 43       | '         |
+| KeyComma        | 44       | ,         |
+| KeyPeriod       | 45       | .         |
+| KeySlash        | 46       | /         |
+| KeyBackslash    | 47       | \         |
+| KeyLeftCtrl     | 48       |           |
+| KeyRightCtrl    | 49       |           |
+| KeyLeftAlt      | 50       |           |
+| KeyRightAlt     | 51       |           |
+| KeyLeftShift    | 52       |           |
+| KeyRightShift   | 53       |           |
+| KeyCapsLock     | 54       |           |
+| KeyTab          | 55       | ⇥         |
+| KeyEscape       | 56       | Esc       |
+| KeyBackquote    | 57       | `         |
+| KeyBackspace    | 58       | ⌫         |
+| KeyReturn       | 59       | ↵         |
+| KeySuperLeft    | 60       |           |
+| KeySuperRight   | 61       |           |
+| KeyMenu         | 62       |           |
+| KeyPrintScreen  | 63       |           |
+| KeyScrollLock   | 64       |           |
+| KeyPauseBreak   | 65       |           |
+| KeyInsert       | 66       |           |
+| KeyHome         | 67       |           |
+| KeyDelete       | 68       | ⌦         |
+| KeyEnd          | 69       |           |
+| KeyPageUp       | 70       |           |
+| KeyPageDown     | 71       |           |
+| KeyArrowUp      | 72       | ↑         |
+| KeyArrowRight   | 73       | →         |
+| KeyArrowDown    | 74       | ↓         |
+| KeyArrowLeft    | 75       | ←         |
+| KeyNumLock      | 76       |           |
+| KeyNPDivide     | 77       | /         |
+| KeyNPMultiply   | 78       | *         |
+| KeyNPMinus      | 79       | -         |
+| KeyNPPlus       | 80       | +         |
+| KeyNPReturn     | 81       | ↵         |
+| KeyNP1          | 82       | 1         |
+| KeyNP2          | 83       | 2         |
+| KeyNP3          | 84       | 3         |
+| KeyNP4          | 85       | 4         |
+| KeyNP5          | 86       | 5         |
+| KeyNP6          | 87       | 6         |
+| KeyNP7          | 88       | 7         |
+| KeyNP8          | 89       | 8         |
+| KeyNP9          | 90       | 9         |
+| KeyNP0          | 91       | 0         |
+| KeyNPDecimal    | 92       | .         |
+| KeyF1           | 93       |           |
+| KeyF2           | 94       |           |
+| KeyF3           | 95       |           |
+| KeyF4           | 96       |           |
+| KeyF5           | 97       |           |
+| KeyF6           | 98       |           |
+| KeyF7           | 99       |           |
+| KeyF8           | 100      |           |
+| KeyF9           | 101      |           |
+| KeyF10          | 102      |           |
+| KeyF11          | 103      |           |
+| KeyF12          | 104      |           |
