@@ -1,6 +1,6 @@
 # goputer Documentation
 
-The documentation for the design of goputer, and it's assembly language.
+The documentation for the design of goputer, and it's assembly language. There is no specification for goputer, so this documentation serves in lieu.
 
 ---
 

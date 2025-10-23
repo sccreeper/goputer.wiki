@@ -9,31 +9,31 @@ For compile time specific statements like `intsub` and `def` refer to [Syntax](S
 **Contents**
 - [Instruction table](#instruction-table)
 - [Basic instructions](#basic-instructions)
-  - [mov](#mov)
-  - [lda \& sta](#lda--sta)
+  - [mov (move)](#mov-move)
+  - [lda \& sta (load/store address)](#lda--sta-loadstore-address)
   - [push \& pop](#push--pop)
-  - [jmp](#jmp)
+  - [jmp (jump)](#jmp-jump)
   - [call](#call)
 - [Arithmetic instructions](#arithmetic-instructions)
-  - [add, mul, div \& sub](#add-mul-div--sub)
-  - [incr \& decr](#incr--decr)
-  - [sqrt](#sqrt)
-  - [pow](#pow)
-  - [mod](#mod)
+  - [add, mul, div, and sub (add, multiply, divide, and subtract)](#add-mul-div-and-sub-add-multiply-divide-and-subtract)
+  - [incr \& decr (increment and decrement)](#incr--decr-increment-and-decrement)
+  - [sqrt (square root)](#sqrt-square-root)
+  - [pow (power)](#pow-power)
+  - [mod (modulo)](#mod-modulo)
 - [Logical instructions](#logical-instructions)
-  - [cndjmp](#cndjmp)
-  - [cndcall](#cndcall)
+  - [cndjmp (conditional jump)](#cndjmp-conditional-jump)
+  - [cndcall (conditional call)](#cndcall-conditional-call)
   - [or, xor \& and](#or-xor--and)
-  - [inv](#inv)
-  - [sl \& sr](#sl--sr)
-  - [eq \& neq](#eq--neq)
-  - [gt \& lt](#gt--lt)
+  - [inv (invert)](#inv-invert)
+  - [sl \& sr (shift left and shift right)](#sl--sr-shift-left-and-shift-right)
+  - [eq \& neq (equals and not equals)](#eq--neq-equals-and-not-equals)
+  - [gt \& lt (greater than and less than)](#gt--lt-greater-than-and-less-than)
 - [Return instructions](#return-instructions)
 - [Miscellaneous instructions](#miscellaneous-instructions)
-  - [hlt](#hlt)
-  - [int](#int)
-  - [clr](#clr)
-  - [emi](#emi)
+  - [hlt (halt)](#hlt-halt)
+  - [int (call interrupt)](#int-call-interrupt)
+  - [clr (clear)](#clr-clear)
+  - [emi (expansion module interact)](#emi-expansion-module-interact)
 
 ---
 
@@ -77,7 +77,7 @@ For compile time specific statements like `intsub` and `def` refer to [Syntax](S
 ### Basic instructions
 
 
-#### mov
+#### mov (move)
 
 Copies the value of one register to another:
 
@@ -87,8 +87,7 @@ mov r00 r1
 
 When used with a buffer such as `v0` or `d0`, the first 4 bytes of the buffer are copied into the register as a `uint32`. When copying from a register to a buffer the value of `dl` is used to determine how many bytes are copied. In this case `dl` can be 1-4. A value of zero in `dl` will result in 4 bytes being copied, same with a value greater than 4.
 
-#### lda & sta
-<sup>load address and store address</sup>
+#### lda & sta (load/store address)
 
 - `lda` - loads a value of a memory address into `d0`.
 - `sta` - copies the value of `d0` into the specified memory address.
@@ -126,7 +125,7 @@ push r00
 pop r00
 ```
 
-#### jmp
+#### jmp (jump)
 
 Jumps to specified instruction block **irreversibly**.
 
@@ -160,7 +159,7 @@ call @test
 
 Any results from arithmetic operations are sent to the accumulator `a0`
 
-#### add, mul, div & sub
+#### add, mul, div, and sub (add, multiply, divide, and subtract)
 
 Perform their respective operation on two registers.
 
@@ -180,8 +179,7 @@ sub r00 r1
 
 The divide instruction will floor the decimal instead of rounding it.
 
-#### incr & decr
-<sup>increment and decrement</sup>
+#### incr & decr (increment and decrement)
 
 - Increment or decrement value in register by 1.
 - The result from this won't be passed to the accumulator, instead being applied directly to register.
@@ -202,7 +200,7 @@ decr r00
 
 ```
 
-#### sqrt
+#### sqrt (square root)
 
 Square roots the value in a register.
 
@@ -217,8 +215,7 @@ sqrt r00
 //Value of a0 is now 8
 ```
 
-#### pow
-<sup>power</sup>
+#### pow (power)
 
 Raises a register to the power of another register.
 
@@ -236,8 +233,7 @@ pow r00 r01
 // a0 = 32
 ```
 
-#### mod
-<sup>modulo</sup>
+#### mod (modulo)
 
 Performs the modulo operation on two registers.
 
@@ -262,9 +258,7 @@ The accumulator, `a0`, will now equal 5 as 5/10 = 0.5
 
 For all logical instructions, their outputs go to `a0`.
 
-#### cndjmp
-
-Conditional jump
+#### cndjmp (conditional jump)
 
 Jumps if the value in the accumulator (`a0`) is != to 0.
 
@@ -272,9 +266,7 @@ Jumps if the value in the accumulator (`a0`) is != to 0.
 cndjmp test
 ```
 
-#### cndcall
-
-Conditional call
+#### cndcall (conditional call)
 
 Calls if the value in the accumulator (`a0`) is != to 0.
 
@@ -297,10 +289,9 @@ xor r00 r1
 and r00 r1
 ```
 
-#### inv
-<sup>invert</sup>
+#### inv (invert)
 
-Equivalent to a bitwise NOT operation
+Performs a bitwise NOT on the specified register/value.
 
 ```
 //r00 = 0xFF FF FF FF
@@ -308,8 +299,7 @@ inv r00
 //r00 = 0x00 00 00 00 
 ```
 
-#### sl & sr
-<sup>shift left and shift right</sup>
+#### sl & sr (shift left and shift right)
 
 Shift register x bits left or right, leave result in accumulator.
 
@@ -336,9 +326,27 @@ sr r00 r15
 
 ```
 
-#### eq & neq
+The values in buffers can also be shifted. Instead of shifting on a bit level, buffers are shifted on a byte level. This can be useful for manipulating text data in the `vt` buffer for example. Notably, you cannot shift a register by a buffer value, only a buffer by a register/immediate value.
 
-Equals and not equals
+```
+#def world "World"
+#def hello "Hello "
+
+lda @world
+mov d0 vt
+
+sr d0 dl
+lda @hello
+mov d0 vt
+
+```
+
+At the end of the above example, `vt` is equal to `Hello World`. Without shifting "World" would have been overwritten.
+
+
+#### eq & neq (equals and not equals)
+
+Compare the value of two registers, set `a0` to max `uint32` if condition is met.
 
 ```
 //Is r00 equal to r01
@@ -347,7 +355,7 @@ eq r00 r01
 neq r00 r01
 ```
 
-#### gt & lt
+#### gt & lt (greater than and less than)
 
 Greater than and less than
 
@@ -362,9 +370,9 @@ lt r00 r01
 
 There are two instructions for "returning" from a call. These are `ret` (return) and `iret` (interrupt return).
 
-`iret` is used for returning from an interrupt, doing this allows more interrupts to be handled - an internal in interrupt flag is disabled.
+`iret` (interrupt return) is used for returning from an interrupt, doing this allows more interrupts to be handled - an internal in interrupt flag is disabled.
 
-`ret` is used for returning from any other instruction section that was entered using [`call`](#call) or [`cndcall`](#cndcall).
+`ret` (standard return) is used for returning from any other instruction section that was entered using [`call`](#call) or [`cndcall`](#cndcall).
 
 These will result in unexpected behaivour if used in not used with a call instruction, for example:
 
@@ -390,8 +398,7 @@ It is important to note that the above code will still compile, however it will 
 
 Miscellaneous CPU specific instructions
 
-#### hlt
-<sup>halt</sup>
+#### hlt (halt)
 
 Halt the CPU for a specified number of milliseconds.
 
@@ -405,8 +412,7 @@ mov d0 r00
 hlt r00
 ```
 
-#### int
-<sup>interrupt</sup>
+#### int (call interrupt)
 
 Call an interrupt from the [supported interrupts](Interrupts).
 
@@ -415,10 +421,9 @@ Call an interrupt from the [supported interrupts](Interrupts).
 int iof
 ```
 
-#### clr
-<sup>clear</sup>
+#### clr (clear)
 
-Clears a register or buffer to 0.
+Clears a register or buffer to 0. When clearing a buffer all bytes will be set to zero.
 
 ```
 
@@ -431,14 +436,17 @@ clr r00
 // r00 = 0
 ```
 
-#### emi
-<sup>expansion module interact</sup>
+#### emi (expansion module interact)
 
-Interacts with the expansion module located at the bus location passed to it with a register.
+Sends data to the expansion module located at the bus location passed to it. I.e. in this example, it sends the byte `0xFF` to the module located at position 1 on the bus.
 
 e.g.
 
 ```
+#def command 0xFF
+
+lda @command
+mov $1 r00
 emi r00
 ```
 
