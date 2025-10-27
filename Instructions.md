@@ -28,12 +28,14 @@ For compile time specific statements like `intsub` and `def` refer to [Syntax](S
   - [sl \& sr (shift left and shift right)](#sl--sr-shift-left-and-shift-right)
   - [eq \& neq (equals and not equals)](#eq--neq-equals-and-not-equals)
   - [gt \& lt (greater than and less than)](#gt--lt-greater-than-and-less-than)
+  - [gteq \& lteq (greater/less than or equal to)](#gteq--lteq-greaterless-than-or-equal-to)
 - [Return instructions](#return-instructions)
 - [Miscellaneous instructions](#miscellaneous-instructions)
   - [hlt (halt)](#hlt-halt)
   - [int (call interrupt)](#int-call-interrupt)
   - [clr (clear)](#clr-clear)
   - [emi (expansion module interact)](#emi-expansion-module-interact)
+  - [pri \& eni (prevent and enable interrupts)](#pri--eni-prevent-and-enable-interrupts)
 
 ---
 
@@ -72,6 +74,12 @@ For compile time specific statements like `intsub` and `def` refer to [Syntax](S
 | [hlt](#hlt-halt)                                             | Halts CPU for specified number of milliseconds          | No                 | Yes                  | 1         |
 | [clr](#clr-clear)                                            | Clears a register or buffer, setting it's value to zero | Register specified | No                   | 1         |
 | [emi](#emi-expansion-module-interact)                        | Send data to the specified expansion module             | Usually `d0`       | Yes                  | 1         |
+| [lt](#gt--lt-greater-than-and-less-than)                     | Less than                                               | `a0`               | Yes, both arguments  | 2         |
+| [gt](#gt--lt-greater-than-and-less-than)                     | Greater than                                            | `a0`               | Yes, both arguments  | 2         |
+| [lteq](#gteq--lteq-greaterless-than-or-equal-to)             | Less than or equal to                                   | `a0`               | Yes, both arguments  | 2         |
+| [gteq](#gteq--lteq-greaterless-than-or-equal-to)             | Greater than or equal to                                | `a0`               | Yes, both arguments  | 2         |
+| [pri](#pri--eni-prevent-and-enable-interrupts)               | Prevent interrupts                                      | No                 | No                   | 0         |
+| [eni](#pri--eni-prevent-and-enable-interrupts)               | Enable interrupts                                       | No                 | No                   | 0         |
 
 
 ### Basic instructions
@@ -366,6 +374,17 @@ gt r00 r01
 lt r00 r01
 ```
 
+#### gteq & lteq (greater/less than or equal to)
+
+Performs the operation `>=` or `<=`.
+
+```
+mov $2 r00
+mov $0 r01
+// True
+gteq r00 r01
+```
+
 ### Return instructions
 
 There are two instructions for "returning" from a call. These are `ret` (return) and `iret` (interrupt return).
@@ -451,3 +470,11 @@ emi r00
 ```
 
 Will send all the data in d0 to the expansion module located at r00. The default expansion module located at location `0x00` is the system module. The result will be sent to `d0`, nothing will happen if the length of the return value is zero. More information on expansions can be found [here](Expansions).
+
+#### pri & eni (prevent and enable interrupts)
+
+These instructions are used to set/unset the interrupt disabled bit in the control register. 
+
+If `pri` is called and the bit is already set, then nothing will happen. If `eni` is called and the bit is already unset, then nothing will happen.
+
+They should be used when accessing shared data, that is data shared between main code and interrupt code. This can prevent race conditions from occurring.

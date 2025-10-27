@@ -10,6 +10,7 @@ The design of some of the hardware and software elements of goputer.
 - [Stack](#stack)
 - [Registers](#registers)
 - [Important registers](#important-registers)
+  - [Control register](#control-register)
 - [I/O](#io)
 - [Video](#video)
   - [Polygon format](#polygon-format)
@@ -21,6 +22,7 @@ The design of some of the hardware and software elements of goputer.
   - [Video \& Sound registers](#video--sound-registers)
   - [Keyboard \& mouse registers](#keyboard--mouse-registers)
   - [IO registers](#io-registers)
+- [Buffers](#buffers)
 - [Keyboard mappings](#keyboard-mappings)
 
 ### Hardware & Architecture
@@ -81,14 +83,30 @@ This consists of 1024 bytes for the data stack (256 uint32) and 512 bytes for th
 | ----------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Program counter         | `prc`  | The program counter register. Keeps track of current instruction address.                                                                                                       |
 | Accumulator             | `a0`   | Stores results of all arithmetic operations.                                                                                                                                    |
-| Data                    | `d0`   | `lda` and `sta` instructions store and read from here. 1024 (128 bytes) wide also.                                                                                              |
+| Data[^1]                | `d0`   | `lda` and `sta` instructions store and read from here. 1024 (128 bytes) wide also.                                                                                              |
 | Stack pointer           | `stk`  | Pointer to last item in stack.                                                                                                                                                  |
 | Stack zero pointer      | `stz`  | The 'zero' position of the stack.                                                                                                                                               |
 | Call stack pointer      | `cstk` | Pointer to last item in call stack.                                                                                                                                             |
 | Call stack zero pointer | `cstz` | Pointer to the 'zero' position of the call stack in memory.                                                                                                                     |
 | Data length             | `dl`   | Size of the data that was last loaded by `lda`. Set to the length of the program on init.                                                                                       |
 | Data pointer            | `dp`   | The the address of the last item loaded by lda or sta, or can be used by lda and sta to load x bytes from memory. Set to the offset of the start of the program binary on init. |
+| Control                 | `ctrl` | Control register, stores information about current execution state as flags.                                                                                                    |
 
+[^1]: See [Buffers](#buffers).
+
+#### Control register
+
+The control register is used for information about current VM state. You should not manipulate the control register directly, especially the prevent interrupt bit. The control bit-flags are as follows:
+
+| Bit | Meaning if set                       |
+| --- | ------------------------------------ |
+| 31  | Subscribable interrupts are disabled |
+| 30  | Divide by zero error                 |
+| 29  | Data stack overflow error            |
+| 28  | Call stack overflow error            |
+| 27  | Any fatal error                      |
+
+The error bits cannot be manipulated atomically, however if you want to set the interrupt bit, then use the `pri` and `eni` [instructions](Instructions#pri--eni-prevent-and-enable-interrupts).
 
 ### I/O
 IO is only simple on/off. A value >0 would be on, 0 would be off.
@@ -223,10 +241,12 @@ This code will:
 | Video Y 1        | `vy1`  | Second video Y position               |
 | Video colour     | `vc`   | EGA colour palette                    |
 | Video brightness | `vb`   | Video brightness, 0-255               |
-| Video text       | `vt`   | Video text 1024 bits (128 bytes wide) |
+| Video text[^2]   | `vt`   | Video text 1024 bits (128 bytes wide) |
 | Sound tone       | `st`   | Tone in hertz of the sound            |
 | Sound volume     | `sv`   | 0-255 volume                          |
 | Sound wave       | `sw`   | `0` Square wave `1` Sine wave         |
+
+[^2]: See [Buffers](#buffers).
 
 
 #### Keyboard & mouse registers
@@ -264,6 +284,16 @@ The input registers are read-only.
 | IO 14 | `io14` | Input       |
 | IO 15 | `io15` | Input       |
 
+### Buffers
+
+Buffers are slightly different to regular registers, with respect that instead of being 4 bytes wide, they are instead 128 bytes wide. This is because they are intended for storing large amounts of data and have special purposes. All regular operations should be completed using regular registers. The circumstances in which you should use a buffer instead of a register are as follows:
+
+- Loading data from memory (`d0` only).
+- Storing data to memory (`d0` only).
+- Rendering text.
+
+The values in buffers can be manipulated using the [shifting](Instructions#sl--sr-shift-left-and-shift-right) instructions as well as the [move](Instructions#mov-move) instruction. 
+
 ### Keyboard mappings
 
 goputer has it's own keyboard mappings, modelled after the keys on a standard 104 key ANSI keyboard. This is to ensure compatibility between multiple frontends/platforms. Zero is reserved for an unknown key, i.e. it doesn't exist in the standard keycode mappings. Frontends are expected to map their platform specific keycodes to this table.
@@ -271,7 +301,7 @@ goputer has it's own keyboard mappings, modelled after the keys on a standard 10
 The keys and their respective mappings are listed below (taken from [goputer/pkg/constants/keycodes.go](https://github.com/sccreeper/goputer/blob/main/pkg/constants/keycodes.go)):
 
 | Key Name        | Key Code | Character |
-|-----------------|----------|-----------|
+| --------------- | -------- | --------- |
 | KeyA            | 1        | A         |
 | KeyB            | 2        | B         |
 | KeyC            | 3        | C         |
