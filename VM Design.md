@@ -65,7 +65,6 @@ The memory layout is as follows:
 ### Stack
 
 By default the stack is 1536 bytes.
-
 This consists of 1024 bytes for the data stack (256 uint32) and 512 bytes for the return address/call stack (128 uint32).
 
 ### Registers
@@ -79,18 +78,19 @@ This consists of 1024 bytes for the data stack (256 uint32) and 512 bytes for th
 
 ### Important registers
 
-| Register                | Symbol | Description                                                                                                                                                                     |
-| ----------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Program counter         | `prc`  | The program counter register. Keeps track of current instruction address.                                                                                                       |
-| Accumulator             | `a0`   | Stores results of all arithmetic operations.                                                                                                                                    |
-| Data[^1]                | `d0`   | `lda` and `sta` instructions store and read from here. 1024 (128 bytes) wide also.                                                                                              |
-| Stack pointer           | `stk`  | Pointer to last item in stack.                                                                                                                                                  |
-| Stack zero pointer      | `stz`  | The 'zero' position of the stack.                                                                                                                                               |
-| Call stack pointer      | `cstk` | Pointer to last item in call stack.                                                                                                                                             |
-| Call stack zero pointer | `cstz` | Pointer to the 'zero' position of the call stack in memory.                                                                                                                     |
-| Data length             | `dl`   | Size of the data that was last loaded by `lda`. Set to the length of the program on init.                                                                                       |
-| Data pointer            | `dp`   | The the address of the last item loaded by lda or sta, or can be used by lda and sta to load x bytes from memory. Set to the offset of the start of the program binary on init. |
-| Control                 | `ctrl` | Control register, stores information about current execution state as flags.                                                                                                    |
+| Register                | Symbol | Description                                                                                                                                                                                        |
+| ----------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Program counter         | `prc`  | The program counter register. Keeps track of current instruction address.                                                                                                                          |
+| Accumulator             | `a0`   | Stores results of all arithmetic operations.                                                                                                                                                       |
+| Data[^1]                | `d0`   | `lda` and `sta` instructions store and read from here. 1024 (128 bytes) wide also.                                                                                                                 |
+| Stack pointer           | `stk`  | Pointer to last item in stack.                                                                                                                                                                     |
+| Stack zero pointer      | `stz`  | The 'zero' position of the stack.                                                                                                                                                                  |
+| Call stack pointer      | `cstk` | Pointer to last item in call stack.                                                                                                                                                                |
+| Call stack zero pointer | `cstz` | Pointer to the 'zero' position of the call stack in memory.                                                                                                                                        |
+| Data length             | `dl`   | Size of the data that was last loaded by `lda`. Set to the length of the program on init.                                                                                                          |
+| Data pointer            | `dp`   | The the address of the last item loaded by lda or sta, or can be used by lda and sta to load x bytes from memory. Set to the offset of the start of the program binary on init.                    |
+| Control                 | `ctrl` | Control register, stores information about current execution state as flags.                                                                                                                       |
+| Time stamp counter      | `tsc`  | Measures time in $ms$ since program start. Can be read or written to like any other register, but value is modified at most every cycle, as single cycles may take less than 1 ms, thus no change. |
 
 [^1]: See [Buffers](#buffers).
 

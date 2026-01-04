@@ -8,6 +8,7 @@ For compile time specific statements like `intsub` and `def` refer to [Syntax](S
 
 **Contents**
 - [Instruction table](#instruction-table)
+- [Instruction encoding](#instruction-encoding)
 - [Basic instructions](#basic-instructions)
   - [mov (move)](#mov-move)
   - [lda \& sta (load/store address)](#lda--sta-loadstore-address)
@@ -81,6 +82,9 @@ For compile time specific statements like `intsub` and `def` refer to [Syntax](S
 | [pri](#pri--eni-prevent-and-enable-interrupts)               | Prevent interrupts                                      | No                 | No                   | 0         |
 | [eni](#pri--eni-prevent-and-enable-interrupts)               | Enable interrupts                                       | No                 | No                   | 0         |
 
+### Instruction encoding
+
+For information on how instructions are encoded see [VM Design](Executable-format#instruction-format).
 
 ### Basic instructions
 
